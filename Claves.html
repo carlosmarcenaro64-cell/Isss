@@ -334,6 +334,147 @@
       }
       #userHeaderTitle{width:max-content;max-width:100%}
 
+
+      /* === ISSS · Navidad premium 2026 === */
+      :root{
+        --xmas-navy:#061426;--xmas-blue:#0b2d50;--xmas-blue2:#124b78;
+        --xmas-red:#9f2638;--xmas-green:#176447;--xmas-gold:#f3c969;
+        --xmas-ice:#d9efff;--xmas-line:rgba(243,201,105,.24);
+      }
+      body{
+        background:
+          radial-gradient(ellipse at 12% 0%,rgba(17,82,133,.30),transparent 38%),
+          radial-gradient(ellipse at 92% 18%,rgba(23,100,71,.17),transparent 32%),
+          linear-gradient(160deg,#020914 0%,#07172a 48%,#030b16 100%)!important;
+        background-attachment:fixed!important;
+      }
+      #mainApp{background:transparent!important}
+      #mainApp header{
+        background:linear-gradient(105deg,rgba(5,28,52,.98),rgba(9,49,79,.97) 48%,rgba(7,35,42,.98))!important;
+        border-bottom:1px solid rgba(243,201,105,.42)!important;
+        box-shadow:0 12px 38px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.08)!important;
+      }
+      .christmas-lights{
+        background:linear-gradient(90deg,rgba(110,23,39,.55),rgba(3,15,30,.68),rgba(20,83,57,.48))!important;
+      }
+      .christmas-lights span{
+        filter:drop-shadow(0 0 7px currentColor);
+        animation:festiveBlink 2.8s ease-in-out infinite alternate;
+      }
+      .christmas-lights span:nth-child(2n){animation-delay:.7s}
+      .christmas-lights span:nth-child(3n){animation-delay:1.3s}
+      @keyframes festiveBlink{0%,100%{opacity:.48}50%{opacity:1}}
+      .holiday-title{
+        display:inline-block!important;
+        color:#f8df9b!important;
+        -webkit-text-fill-color:#f8df9b!important;
+        background:linear-gradient(90deg,#fff1bd,#f5c85f,#fff8dd,#e8b94f);
+        -webkit-background-clip:text!important;background-clip:text!important;
+        -webkit-text-fill-color:transparent!important;
+        background-size:220% auto!important;
+        animation:goldTitleShine 7s linear infinite;
+        text-shadow:0 5px 22px rgba(243,201,105,.12);
+      }
+      @keyframes goldTitleShine{to{background-position:220% center}}
+      .holiday-banner{
+        position:relative;isolation:isolate;overflow:hidden;
+        background:
+          radial-gradient(circle at 12% 110%,rgba(159,38,56,.23),transparent 36%),
+          radial-gradient(circle at 92% -10%,rgba(23,100,71,.28),transparent 40%),
+          linear-gradient(115deg,rgba(7,39,70,.97),rgba(5,20,37,.96) 58%,rgba(8,43,39,.95))!important;
+        border:1px solid rgba(243,201,105,.28)!important;
+        box-shadow:0 18px 48px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.08)!important;
+      }
+      .holiday-banner:before{
+        content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+        background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.055) 48%,transparent 72%);
+        transform:translateX(-110%);animation:bannerGleam 9s ease-in-out infinite;
+      }
+      @keyframes bannerGleam{0%,58%{transform:translateX(-110%)}82%,100%{transform:translateX(110%)}}
+      .christmas-countdown{
+        border:1px solid rgba(243,201,105,.48)!important;
+        background:linear-gradient(135deg,rgba(9,50,83,.92),rgba(3,13,27,.96) 70%)!important;
+        box-shadow:0 10px 32px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.1),0 0 24px rgba(243,201,105,.07)!important;
+        animation:countdownFloat 5s ease-in-out infinite;
+      }
+      @keyframes countdownFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+      .count-value{color:#fff4d2!important;text-shadow:0 0 15px rgba(243,201,105,.28)!important}
+      #systemsContainer{align-items:stretch}
+      #systemsContainer article{
+        position:relative;isolation:isolate;overflow:hidden;
+        background:linear-gradient(150deg,rgba(10,31,53,.98),rgba(4,14,27,.98) 72%)!important;
+        border:1px solid rgba(121,174,214,.22)!important;
+        border-radius:24px!important;
+        box-shadow:0 14px 36px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045)!important;
+        transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .32s,box-shadow .32s!important;
+        animation:cardReveal .55s both;
+      }
+      #systemsContainer article:before{
+        content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:3px;
+        background:linear-gradient(90deg,#9f2638,#f3c969,#176447,#3c8dc5);
+        opacity:.85;
+      }
+      #systemsContainer article:hover{
+        transform:translateY(-5px)!important;
+        border-color:rgba(243,201,105,.52)!important;
+        box-shadow:0 22px 48px rgba(0,0,0,.34),0 0 24px rgba(30,112,160,.10)!important;
+      }
+      @keyframes cardReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+      #systemsContainer article:nth-child(3n+1){animation-delay:.04s}
+      #systemsContainer article:nth-child(3n+2){animation-delay:.11s}
+      #systemsContainer article:nth-child(3n){animation-delay:.18s}
+      #systemsContainer article button,.glass-card button,#mainApp button{
+        transition:filter .2s ease,box-shadow .25s ease,transform .2s ease!important;
+      }
+      #systemsContainer article button:hover,#mainApp button:hover{
+        filter:brightness(1.12);box-shadow:0 7px 18px rgba(0,0,0,.22);
+      }
+      #searchInput{
+        border:1px solid rgba(139,190,226,.28)!important;
+        background:rgba(2,12,25,.82)!important;
+        box-shadow:inset 0 1px rgba(255,255,255,.035),0 8px 22px rgba(0,0,0,.12);
+      }
+      #searchInput:focus{
+        border-color:rgba(243,201,105,.7)!important;
+        box-shadow:0 0 0 4px rgba(243,201,105,.10),0 8px 24px rgba(0,0,0,.18)!important;
+      }
+      #loginScreen .glass-card{
+        background:linear-gradient(145deg,rgba(248,251,255,.97),rgba(229,240,250,.96))!important;
+        border:1px solid rgba(243,201,105,.55)!important;
+        box-shadow:0 28px 90px rgba(0,0,0,.45),0 0 0 6px rgba(243,201,105,.045)!important;
+      }
+      #loginScreen .glass-card>div:first-child>div{
+        box-shadow:0 10px 28px rgba(6,35,62,.3),0 0 0 5px rgba(255,255,255,.35)!important;
+      }
+      #adminModal>div,#createModal>div,#passwordModal>div{
+        border:1px solid rgba(243,201,105,.35)!important;
+        background:
+          radial-gradient(circle at 100% 0%,rgba(18,75,120,.22),transparent 38%),
+          linear-gradient(145deg,#0b2340,#050d1a 78%)!important;
+        box-shadow:0 35px 100px rgba(0,0,0,.68),inset 0 1px rgba(255,255,255,.07)!important;
+      }
+      input,select,textarea{transition:border-color .2s,box-shadow .2s,background .2s}
+      input:focus,select:focus,textarea:focus{
+        outline:none!important;border-color:rgba(243,201,105,.65)!important;
+        box-shadow:0 0 0 3px rgba(243,201,105,.10)!important;
+      }
+      #toast{backdrop-filter:blur(18px);border-radius:16px!important}
+      .snowflake{opacity:.72;filter:drop-shadow(0 0 7px rgba(221,242,255,.5))}
+      .ornament{opacity:.32;filter:drop-shadow(0 5px 12px rgba(243,201,105,.22))}
+      .watermark-marcenaro{background:rgba(3,13,27,.88)!important;backdrop-filter:blur(12px)}
+      button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+        outline:2px solid #f3c969!important;outline-offset:3px;
+      }
+      @media(max-width:768px){
+        #mainApp header .max-w-7xl{padding-top:13px!important;padding-bottom:13px!important}
+        .holiday-banner{gap:18px!important}
+        #systemsContainer article{border-radius:19px!important}
+        .christmas-countdown{max-width:100%;overflow:hidden}
+      }
+      @media(prefers-reduced-motion:reduce){
+        *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      }
+
 </style>
 </head>
 <body class="bg-slate-950 text-slate-800 antialiased min-h-screen relative overflow-x-hidden selection:bg-blue-500 selection:text-white">
