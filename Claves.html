@@ -93,6 +93,197 @@
       .christmas-lights span:nth-child(4n+1){color:#ef4444}.christmas-lights span:nth-child(4n+2){color:#22c55e}.christmas-lights span:nth-child(4n+3){color:#fbbf24}.christmas-lights span:nth-child(4n){color:#60a5fa}
       .glass-card{box-shadow:0 25px 80px rgba(0,0,0,.35)}
       .card-hover-effect:hover{border-color:rgba(96,165,250,.75);box-shadow:0 28px 65px rgba(0,0,0,.55),0 0 28px rgba(0,82,155,.24)}
+    
+      /* =========================================================
+         EDICIÓN NAVIDEÑA PREMIUM 2026 · Capa visual adicional
+         Mantiene intactos los flujos y la lógica del portal.
+      ========================================================== */
+      :root{
+        --xmas-blue:#0756a0;
+        --xmas-blue-light:#38a5ff;
+        --xmas-red:#c33145;
+        --xmas-green:#16835a;
+        --xmas-gold:#f4c96b;
+      }
+      body{
+        background:
+          radial-gradient(ellipse at 8% 8%,rgba(13,105,190,.24),transparent 34%),
+          radial-gradient(ellipse at 92% 30%,rgba(22,131,90,.10),transparent 30%),
+          radial-gradient(ellipse at 50% 100%,rgba(195,49,69,.08),transparent 38%),
+          #040a14;
+      }
+      #mainApp{
+        background:
+          radial-gradient(ellipse at 0% 18%,rgba(7,86,160,.18),transparent 34%),
+          radial-gradient(ellipse at 100% 72%,rgba(22,131,90,.09),transparent 32%),
+          linear-gradient(180deg,#050d1b 0%,#030812 100%);
+      }
+      .login-bg-mesh{
+        background:
+          radial-gradient(circle at 18% 20%,rgba(8,100,181,.42),transparent 32%),
+          radial-gradient(circle at 85% 82%,rgba(22,131,90,.18),transparent 30%),
+          linear-gradient(145deg,#06172b 0%,#030914 65%,#071426 100%);
+      }
+      .login-bg-mesh:before,.login-bg-mesh:after{
+        opacity:.45;
+        text-shadow:0 0 24px rgba(147,197,253,.25);
+      }
+      .glass-card{
+        background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(239,246,255,.91));
+        border:1px solid rgba(255,255,255,.82);
+        box-shadow:0 35px 100px rgba(0,0,0,.46),0 0 0 1px rgba(255,255,255,.08);
+      }
+      .glass-card-dark{
+        background:linear-gradient(145deg,rgba(10,31,57,.94),rgba(4,11,23,.97));
+        border:1px solid rgba(111,178,237,.24);
+        box-shadow:0 22px 58px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.08);
+      }
+      header.sticky{
+        background:linear-gradient(105deg,rgba(2,12,28,.97),rgba(5,57,105,.96) 48%,rgba(2,12,28,.97))!important;
+        border-bottom:1px solid rgba(244,201,107,.48)!important;
+        box-shadow:0 12px 40px rgba(0,0,0,.34),0 1px rgba(255,255,255,.08);
+      }
+      .christmas-lights{
+        min-height:17px;
+        background:linear-gradient(90deg,rgba(195,49,69,.18),rgba(7,86,160,.24),rgba(22,131,90,.18));
+        box-shadow:inset 0 -1px rgba(255,255,255,.06);
+      }
+      .christmas-lights:before{
+        height:10px;
+        border-top:1px solid rgba(244,201,107,.35);
+        opacity:.8;
+      }
+      .christmas-lights span{
+        font-size:10px;
+        text-shadow:0 0 8px currentColor,0 0 16px currentColor;
+      }
+      .holiday-banner{
+        position:relative;
+        isolation:isolate;
+        overflow:hidden;
+        background:
+          radial-gradient(circle at 88% 10%,rgba(244,201,107,.13),transparent 24%),
+          linear-gradient(115deg,rgba(7,48,91,.88),rgba(5,17,34,.96) 55%,rgba(13,67,55,.55));
+        border:1px solid rgba(244,201,107,.3);
+        box-shadow:0 24px 60px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08);
+      }
+      .holiday-banner:after{
+        content:"✦  ❄  ✧  ❄  ✦";
+        position:absolute;
+        right:24px;
+        bottom:-22px;
+        z-index:-1;
+        color:rgba(255,255,255,.055);
+        font-size:clamp(3rem,8vw,6.5rem);
+        letter-spacing:.3em;
+        white-space:nowrap;
+        transform:rotate(-8deg);
+        pointer-events:none;
+      }
+      .holiday-title{
+        background:linear-gradient(90deg,#fff 0%,#cfe7ff 25%,#f4d58c 52%,#fff 75%,#b7e8d0 100%);
+        background-size:260% auto;
+        text-shadow:0 0 24px rgba(96,165,250,.12);
+        animation:holidayShimmer 8s linear infinite;
+      }
+      @keyframes holidayShimmer{to{background-position:260% center}}
+      .card-hover-effect{
+        border:1px solid rgba(112,174,229,.19);
+        box-shadow:0 14px 35px rgba(0,0,0,.22);
+        animation:cardEnter .65s both;
+      }
+      .card-hover-effect:hover{
+        transform:translateY(-6px);
+        border-color:rgba(244,201,107,.58);
+        box-shadow:0 24px 55px rgba(0,0,0,.4),0 0 26px rgba(7,86,160,.17);
+      }
+      #systemsContainer>section>div:first-child{
+        background:linear-gradient(105deg,#073b70 0%,#07569d 48%,#123d61 100%)!important;
+        border-bottom:1px solid rgba(244,201,107,.24)!important;
+      }
+      #systemsContainer article{
+        background:linear-gradient(145deg,rgba(11,27,48,.96),rgba(4,12,25,.98))!important;
+        border:1px solid rgba(117,170,220,.17)!important;
+        box-shadow:inset 0 1px rgba(255,255,255,.035);
+        transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+      }
+      #systemsContainer article:hover{
+        transform:translateY(-2px);
+        border-color:rgba(244,201,107,.36)!important;
+        box-shadow:0 12px 26px rgba(0,0,0,.22);
+      }
+      .christmas-countdown{
+        border-color:rgba(244,201,107,.48);
+        background:linear-gradient(120deg,rgba(7,86,160,.30),rgba(3,11,24,.9) 72%);
+        box-shadow:0 8px 28px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.09);
+      }
+      .christmas-countdown .count-value{
+        text-shadow:0 0 14px rgba(56,165,255,.45);
+      }
+      .watermark-marcenaro{
+        border-color:rgba(244,201,107,.65);
+        box-shadow:0 8px 30px rgba(0,0,0,.32),0 0 22px rgba(244,201,107,.12);
+      }
+      .ornament{
+        opacity:.26;
+        filter:drop-shadow(0 0 14px rgba(244,201,107,.45));
+      }
+      .santa-flying{
+        filter:drop-shadow(0 6px 12px rgba(0,0,0,.5));
+        animation-duration:24s;
+      }
+      .snowflake{
+        color:#eaf5ff;
+        text-shadow:0 0 8px rgba(255,255,255,.9),0 0 18px rgba(96,165,250,.55);
+      }
+      .modal-pop{
+        animation:modalAppear .38s cubic-bezier(.2,.8,.2,1);
+      }
+      #adminModal>div,#createModal>div{
+        border:1px solid rgba(108,170,225,.3);
+        box-shadow:0 35px 100px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.07);
+        background:
+          radial-gradient(circle at 100% 0%,rgba(7,86,160,.17),transparent 35%),
+          linear-gradient(145deg,#0b1d34,#050c18 75%);
+      }
+      #toast{
+        border-color:rgba(244,201,107,.3);
+        box-shadow:0 18px 48px rgba(0,0,0,.4);
+      }
+      button,a,select,input{
+        -webkit-tap-highlight-color:transparent;
+      }
+      button:active{transform:scale(.975)}
+      #searchInput{
+        border-color:rgba(116,165,211,.24);
+        background:rgba(3,12,26,.82);
+      }
+      #searchInput:focus{
+        border-color:rgba(56,165,255,.75);
+        box-shadow:0 0 0 4px rgba(56,165,255,.12);
+      }
+      .holiday-subline{
+        display:flex;align-items:center;gap:8px;
+        margin-top:10px;color:#b8c9dc;font-size:10px;font-weight:700;
+        letter-spacing:.08em;text-transform:uppercase;
+      }
+      .holiday-subline .dot{
+        width:5px;height:5px;border-radius:50%;background:var(--xmas-gold);
+        box-shadow:0 0 10px var(--xmas-gold);
+      }
+      @media(max-width:640px){
+        .holiday-banner{padding:20px!important;border-radius:22px!important}
+        .holiday-banner:after{right:-34px;bottom:-12px;font-size:3rem}
+        .card-hover-effect:hover{transform:translateY(-2px)}
+        .christmas-countdown{gap:7px;padding:9px 8px}
+        .christmas-countdown .count-unit{min-width:31px}
+        .watermark-marcenaro{font-size:9px;padding:7px 10px}
+        #systemsContainer{gap:16px}
+      }
+      @media(prefers-reduced-motion:reduce){
+        .snowflake,.santa-flying,.christmas-lights span,.holiday-title,.ornament,.christmas-countdown{animation:none!important}
+      }
+
     </style>
 </head>
 <body class="bg-slate-950 text-slate-800 antialiased min-h-screen relative overflow-x-hidden selection:bg-blue-500 selection:text-white">
@@ -250,6 +441,7 @@
                         <span class="text-amber-400 animate-spin">❄️</span>
                     </h2>
                     <p class="text-xs text-slate-400 mt-1 font-medium">Gestión y control interactivo de accesos institucionales</p>
+                    <div class="holiday-subline"><span class="dot"></span><span>Temporada de Navidad 2026</span><span>✦</span><span>Felices fiestas</span></div>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
                     <!-- FILTRO DE USUARIO PARA ADMINISTRADOR CARLOS -->
@@ -504,7 +696,7 @@
 
         function createSnow() {
             const container = document.getElementById("snowContainer");
-            for (let i = 0; i < 68; i++) {
+            for (let i = 0; i < 42; i++) {
                 const flake = document.createElement("div");
                 flake.className = "snowflake";
                 flake.textContent = ["❄", "❅", "✦", "❄", "✨"][Math.floor(Math.random() * 5)];
@@ -1354,4 +1546,3 @@
     </script>
 \n</body>
 </html>
-```
