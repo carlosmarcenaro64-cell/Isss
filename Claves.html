@@ -322,6 +322,18 @@
       .password-modal-panel{border:1px solid rgba(96,165,250,.35);background:radial-gradient(circle at 100% 0%,rgba(7,86,160,.2),transparent 40%),linear-gradient(145deg,#0b1d34,#050c18 75%);box-shadow:0 35px 100px rgba(0,0,0,.65),inset 0 1px rgba(255,255,255,.07)}
       @media(prefers-reduced-motion:reduce){.skeleton-block:after,#brandLoader .draw-path,#brandLoader .logo-fill{animation:none!important}.skeleton-block:after{display:none}}
 
+
+      /* Corrección: evitar que el degradado de los títulos se pinte como un rectángulo */
+      .holiday-title{
+        display:inline-block;
+        color:transparent!important;
+        -webkit-text-fill-color:transparent!important;
+        -webkit-background-clip:text!important;
+        background-clip:text!important;
+        background-repeat:repeat;
+      }
+      #userHeaderTitle{width:max-content;max-width:100%}
+
 </style>
 </head>
 <body class="bg-slate-950 text-slate-800 antialiased min-h-screen relative overflow-x-hidden selection:bg-blue-500 selection:text-white">
