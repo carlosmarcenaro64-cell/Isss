@@ -284,9 +284,57 @@
         .snowflake,.santa-flying,.christmas-lights span,.holiday-title,.ornament,.christmas-countdown{animation:none!important}
       }
 
-    </style>
+    
+      /* Avisos tipo toast: estados claros, accesibles y adaptables */
+      .toast-notification{width:min(430px,calc(100vw - 28px));min-height:66px;padding:14px 14px 17px;border:1px solid rgba(148,163,184,.28);border-radius:18px;background:rgba(5,16,32,.97);backdrop-filter:blur(18px);box-shadow:0 18px 55px rgba(0,0,0,.48);transition:opacity .24s ease,transform .24s ease;overflow:hidden}
+      .toast-notification.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}
+      .toast-icon-wrap{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:rgba(148,163,184,.13);font-size:17px}
+      .toast-message{flex:1;align-self:center;color:#f8fafc;font-size:12px;line-height:1.5;font-weight:750;overflow-wrap:anywhere}
+      .toast-close{color:#94a3b8;font-size:21px;line-height:1;padding:0 3px;cursor:pointer}
+      .toast-close:hover{color:#fff}
+      .toast-progress{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:left;background:#60a5fa}
+      .toast-notification[data-type="success"]{border-color:rgba(52,211,153,.42)}.toast-notification[data-type="success"] .toast-icon-wrap{color:#6ee7b7;background:rgba(16,185,129,.14)}.toast-notification[data-type="success"] .toast-progress{background:#34d399}
+      .toast-notification[data-type="error"]{border-color:rgba(251,113,133,.48)}.toast-notification[data-type="error"] .toast-icon-wrap{color:#fda4af;background:rgba(244,63,94,.15)}.toast-notification[data-type="error"] .toast-progress{background:#fb7185}
+      .toast-notification[data-type="warning"]{border-color:rgba(251,191,36,.48)}.toast-notification[data-type="warning"] .toast-icon-wrap{color:#fcd34d;background:rgba(245,158,11,.15)}.toast-notification[data-type="warning"] .toast-progress{background:#fbbf24}
+      .toast-notification[data-type="loading"]{border-color:rgba(96,165,250,.48)}.toast-notification[data-type="loading"] .toast-icon-wrap{color:#93c5fd;background:rgba(59,130,246,.16)}.toast-notification[data-type="loading"] .toast-progress{display:none}
+      .toast-notification[data-type="info"] .toast-icon-wrap{color:#93c5fd}
+      @media(max-width:520px){.toast-notification{top:10px;right:10px;width:calc(100vw - 20px);min-height:60px;padding:12px 12px 15px}}
+      @media(prefers-reduced-motion:reduce){.toast-notification{transition:none}.toast-progress{animation:none!important}}
+
+      /* Carga progresiva: skeleton, shimmer, emblema SVG y barra superior */
+      #topProgress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:120;background:transparent;pointer-events:none;opacity:0;transition:opacity .18s}
+      #topProgress .bar{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#fbbf24,#34d399);box-shadow:0 0 12px rgba(56,189,248,.65);transition:width .22s ease}
+      #topProgress.is-active{opacity:1}
+      #systemsContainer.is-loading{min-height:260px}
+      .skeleton-card{min-height:248px;border:1px solid rgba(148,163,184,.17);border-radius:24px;padding:18px;background:linear-gradient(145deg,rgba(12,27,47,.96),rgba(4,12,25,.98));overflow:hidden}
+      .skeleton-block{position:relative;overflow:hidden;background:rgba(148,163,184,.13);border-radius:10px}
+      .skeleton-block:after{content:'';position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(226,240,255,.15),transparent);animation:skeletonShimmer 1.4s ease-in-out infinite}
+      @keyframes skeletonShimmer{to{transform:translateX(110%)}}
+      .skeleton-title{height:15px;width:48%;border-radius:7px}.skeleton-line{height:10px;width:76%;margin-top:13px}.skeleton-line.short{width:43%}.skeleton-pill{height:34px;width:78px;border-radius:12px}.skeleton-divider{height:1px;background:rgba(148,163,184,.12);margin:22px 0 16px}
+      #brandLoader{position:fixed;inset:0;z-index:115;display:grid;place-items:center;background:rgba(2,8,23,.96);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;pointer-events:none}
+      #brandLoader.is-visible{opacity:1;visibility:visible}
+      #brandLoader svg{width:78px;height:78px;overflow:visible;filter:drop-shadow(0 0 15px rgba(56,189,248,.45))}
+      #brandLoader .draw-path{fill:transparent;stroke:#dbeafe;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:240;stroke-dashoffset:240;animation:logoDraw 1.2s ease forwards}
+      #brandLoader .logo-fill{fill:#60a5fa;opacity:0;animation:logoFill .35s ease 1.15s forwards}
+      #brandLoader .loader-caption{margin-top:18px;color:#bfdbfe;font-size:10px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;text-align:center}
+      #brandLoader.is-done{opacity:0;visibility:hidden}
+      @keyframes logoDraw{to{stroke-dashoffset:0}}@keyframes logoFill{to{opacity:.28}}
+      .password-modal-panel{border:1px solid rgba(96,165,250,.35);background:radial-gradient(circle at 100% 0%,rgba(7,86,160,.2),transparent 40%),linear-gradient(145deg,#0b1d34,#050c18 75%);box-shadow:0 35px 100px rgba(0,0,0,.65),inset 0 1px rgba(255,255,255,.07)}
+      @media(prefers-reduced-motion:reduce){.skeleton-block:after,#brandLoader .draw-path,#brandLoader .logo-fill{animation:none!important}.skeleton-block:after{display:none}}
+
+</style>
 </head>
 <body class="bg-slate-950 text-slate-800 antialiased min-h-screen relative overflow-x-hidden selection:bg-blue-500 selection:text-white">
+    <div id="topProgress" aria-hidden="true"><div class="bar" id="topProgressBar"></div></div>
+    <div id="brandLoader" aria-hidden="true">
+      <div class="text-center">
+        <svg viewBox="0 0 64 64" role="img" aria-label="Cargando portal">
+          <path class="draw-path" d="M18 27v-7a14 14 0 0 1 28 0v7M13 27h38v29H13zM32 38v8" />
+          <path class="logo-fill" d="M13 27h38v29H13z" />
+        </svg>
+        <div class="loader-caption">Claves ISSS · Cargando</div>
+      </div>
+    </div>
 
     <div id="snowContainer" class="fixed inset-0 pointer-events-none z-50"></div>
     <div class="ornament left" aria-hidden="true">🎄</div>
@@ -297,9 +345,11 @@
         <span class="text-amber-400 animate-bounce">⚡</span>
     </div>
 
-    <div id="toast" class="fixed top-5 right-5 z-50 transform translate-y-[-140px] opacity-0 transition-all duration-500 pointer-events-none flex items-center space-x-3 bg-slate-900/95 backdrop-blur-xl text-white px-6 py-4 rounded-2xl shadow-2xl border border-slate-700/80">
-        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-xl animate-pulse"></i>
-        <span id="toastMsg" class="text-sm font-bold tracking-wide"></span>
+    <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="toast-notification fixed top-4 right-4 z-[100] flex items-start gap-3 pointer-events-none opacity-0 translate-y-[-18px]" data-type="info">
+        <span id="toastIconWrap" class="toast-icon-wrap"><i id="toastIcon" class="fa-solid fa-circle-info"></i></span>
+        <span id="toastMsg" class="toast-message"></span>
+        <button id="toastClose" type="button" class="toast-close" aria-label="Cerrar aviso" tabindex="-1">×</button>
+        <span id="toastProgress" class="toast-progress"></span>
     </div>
 
     <!-- PANTALLA DE LOGIN -->
@@ -551,6 +601,23 @@
         </div>
     </div>
 
+    <!-- MODAL ACTUALIZAR CLAVE: conserva el mismo endpoint y flujo de Google Sheets -->
+    <div id="passwordModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4 z-[80]" role="dialog" aria-modal="true" aria-labelledby="passwordModalTitle">
+      <div class="password-modal-panel modal-pop text-white rounded-3xl max-w-md w-full p-6 sm:p-7">
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl bg-blue-500/15 border border-blue-400/30 grid place-items-center text-blue-300"><i class="fa-solid fa-key"></i></span><div><h3 id="passwordModalTitle" class="font-black text-base">Actualizar contraseña</h3><p id="passwordModalSubtitle" class="text-[11px] text-slate-400 mt-1">Actualiza la clave del acceso seleccionado</p></div></div>
+          <button type="button" onclick="closeModal('passwordModal')" class="text-slate-400 hover:text-white text-xl" aria-label="Cerrar">×</button>
+        </div>
+        <form id="passwordUpdateForm" onsubmit="submitPasswordUpdate(event)" class="space-y-4">
+          <input type="hidden" id="passwordRowIndex"><input type="hidden" id="passwordSystem"><input type="hidden" id="passwordUsername">
+          <div><label for="passwordNewValue" class="block text-[11px] font-black uppercase tracking-wider text-slate-300 mb-2">Nueva contraseña</label><div class="relative"><input id="passwordNewValue" type="password" required minlength="1" autocomplete="new-password" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 pr-12 text-sm text-white font-mono focus:border-blue-400 focus:outline-none" placeholder="Escribe la nueva clave"><button type="button" onclick="togglePasswordField('passwordNewValue','passwordNewEye')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" aria-label="Mostrar contraseña"><i id="passwordNewEye" class="fa-solid fa-eye"></i></button></div></div>
+          <div><label for="passwordConfirmValue" class="block text-[11px] font-black uppercase tracking-wider text-slate-300 mb-2">Confirmar contraseña</label><input id="passwordConfirmValue" type="password" required autocomplete="new-password" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white font-mono focus:border-blue-400 focus:outline-none" placeholder="Repite la nueva clave"></div>
+          <p class="text-[10px] text-slate-500"><i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i>El cambio se enviará mediante el proceso actual de Google Sheets.</p>
+          <div class="flex gap-3 pt-1"><button type="button" onclick="closeModal('passwordModal')" class="flex-1 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">Cancelar</button><button id="passwordSubmitBtn" type="submit" class="flex-1 px-4 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-xs font-black text-white shadow-lg"><i class="fa-solid fa-floppy-disk mr-2"></i>Guardar clave</button></div>
+        </form>
+      </div>
+    </div>
+
     <!-- JAVASCRIPT PRINCIPAL -->
     <script>
         const CSV_PUBLIC_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQRuE7yRKuNEWhJiWdycaQfeAG4WC_vAbaS-SmHBxiuUtHrtLTIsKd_9mfED9UT1NKcVj9wOjFFWzqP/pub?output=csv";
@@ -646,7 +713,7 @@
 
             // Mantiene actualizados los avisos del login mientras no haya sesión iniciada.
             setInterval(() => {
-                if (!currentActiveUser && !document.hidden) preloadUsersFromCSV();
+                if (!currentActiveUser && !document.hidden) preloadUsersFromCSV({ silent: true });
             }, 60000);
 
             // Attaching audio trigger to all standard click buttons
@@ -774,10 +841,11 @@
             panel.classList.remove("hidden");
         }
 
-        function preloadUsersFromCSV() {
+        function preloadUsersFromCSV(options = {}) {
+            const silent = options.silent === true;
             return new Promise((resolve) => {
                 if (!window.Papa) {
-                    showToast("No se pudo cargar el lector CSV", false);
+                    if (!silent) showToast("No se pudo cargar el lector CSV. Recarga la página e inténtalo de nuevo.", "error");
                     resolve(false);
                     return;
                 }
@@ -800,12 +868,12 @@
                             if (currentActiveUser === "carlos" && typeof renderAdminUsersList === "function") renderAdminUsersList();
                             resolve(true);
                         } else {
-                            showToast("No se encontraron usuarios en la fuente de acceso", false);
+                            if (!silent) showToast("No se encontraron usuarios en la fuente de acceso.", "error");
                             resolve(false);
                         }
                     },
                     error: function() {
-                        showToast("No se pudo conectar con la fuente de usuarios", false);
+                        if (!silent) showToast("No se pudo conectar con la fuente de usuarios. Revisa tu conexión.", "error");
                         resolve(false);
                     }
                 });
@@ -837,6 +905,7 @@
             if (!Object.keys(USERS_DATABASE).length) {
                 errDiv.querySelector('span').textContent = 'No fue posible cargar usuarios. Intente nuevamente más tarde.';
                 errDiv.classList.remove('hidden');
+                showToast("No se pudo validar el acceso porque no cargó la lista de usuarios.", "error");
                 return;
             }
             if (USERS_DATABASE[uInput] && USERS_DATABASE[uInput] === pInput) {
@@ -860,7 +929,9 @@
                 startAutoSync();
             } else {
                 playSound('error');
+                errDiv.querySelector('span').textContent = 'Usuario o contraseña incorrectos.';
                 errDiv.classList.remove('hidden');
+                showToast("Usuario o contraseña incorrectos.", "error");
             }
         }
 
@@ -870,12 +941,15 @@
             currentActiveUser = null;
             renderCurrentUserNotes();
             syncInProgress = false;
+            syncPending = false;
+            syncPendingSilent = true;
             setSyncStatus("Sesión cerrada");
             allData = []; // Clear in-memory array on logout
             document.getElementById('mainApp').style.display = 'none';
             document.getElementById('loginScreen').style.display = 'flex';
             document.getElementById('loginUser').value = '';
             document.getElementById('loginPass').value = '';
+            showToast("Sesión cerrada correctamente.", "success");
         }
 
         // Sincronización automática: consulta Google Sheets cada 60 segundos.
@@ -917,11 +991,48 @@
             }
         });
         window.addEventListener("online", () => {
-            if (currentActiveUser) loadSheetData({ silent: true });
+            showToast("Conexión recuperada. Actualizando datos…", "info");
+            if (currentActiveUser) loadSheetData({ silent: false });
+        });
+        window.addEventListener("offline", () => {
+            setSyncStatus("Sin conexión", "error");
+            showToast("Se perdió la conexión. Los cambios no podrán confirmarse hasta recuperar internet.", "warning", 5200);
         });
 
         let syncPending = false;
         let syncPendingSilent = true;
+
+        let progressTimer = null, progressValue = 0;
+        function startTopProgress() {
+            const root = document.getElementById("topProgress"), bar = document.getElementById("topProgressBar");
+            if (!root || !bar) return;
+            clearInterval(progressTimer); progressValue = 8; root.classList.add("is-active"); bar.style.width = progressValue + "%";
+            progressTimer = setInterval(() => { progressValue = Math.min(90, progressValue + Math.max(1, (90-progressValue)*0.075)); bar.style.width = progressValue + "%"; }, 180);
+        }
+        function finishTopProgress() {
+            const root = document.getElementById("topProgress"), bar = document.getElementById("topProgressBar");
+            if (!root || !bar) return;
+            clearInterval(progressTimer); progressTimer = null; bar.style.width = "100%";
+            setTimeout(() => { root.classList.remove("is-active"); bar.style.width = "0%"; }, 320);
+        }
+        function showBrandLoader() {
+            const loader = document.getElementById("brandLoader");
+            if (!loader) return;
+            loader.classList.remove("is-done"); loader.classList.add("is-visible");
+            setTimeout(() => { loader.classList.add("is-done"); loader.classList.remove("is-visible"); }, 1550);
+        }
+        function renderSkeletons() {
+            const container = document.getElementById("systemsContainer");
+            if (!container) return;
+            container.classList.add("is-loading");
+            container.innerHTML = Array.from({length:6}, () => `
+              <section class="skeleton-card" aria-hidden="true">
+                <div class="flex items-center justify-between gap-3 mb-6"><div class="skeleton-block skeleton-title"></div><div class="skeleton-block" style="height:22px;width:54px;border-radius:20px"></div></div>
+                <div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line short"></div>
+                <div class="skeleton-divider"></div>
+                <div class="flex items-center justify-between gap-2"><div class="skeleton-block" style="height:13px;width:40%"></div><div class="flex gap-2"><div class="skeleton-block skeleton-pill"></div><div class="skeleton-block skeleton-pill" style="width:54px"></div></div></div>
+              </section>`).join("");
+        }
 
         function loadSheetData(options = {}) {
             const silent = options.silent === true;
@@ -937,6 +1048,8 @@
 
             syncInProgress = true;
             setSyncStatus("Actualizando…", "busy");
+            startTopProgress();
+            if (!allData.length) { renderSkeletons(); showBrandLoader(); }
 
             return new Promise((resolve) => {
                 let settled = false;
@@ -944,6 +1057,12 @@
                     if (settled) return;
                     settled = true;
                     syncInProgress = false;
+                    finishTopProgress();
+                    document.getElementById("systemsContainer")?.classList.remove("is-loading");
+                    if (!ok && !allData.length) {
+                        const c = document.getElementById("systemsContainer");
+                        if (c) c.innerHTML = '<div class="col-span-full rounded-2xl border border-rose-400/20 bg-rose-950/20 p-6 text-center text-sm text-rose-200"><i class="fa-solid fa-cloud-arrow-down text-xl mb-2 block"></i>No se pudieron cargar los datos. Comprueba tu conexión e inténtalo de nuevo.</div>';
+                    }
                     resolve(ok);
 
                     if (syncPending && currentActiveUser) {
@@ -1026,6 +1145,7 @@
                     });
                 } catch (error) {
                     setSyncStatus("Error de sincronización", "error");
+                    if (!silent) showToast("No se pudo iniciar la lectura de Google Sheets.", "error");
                     finish(false);
                 }
             });
@@ -1054,7 +1174,7 @@
             const delays = [900, 1600, 2800, 4500, 6500];
             for (const delay of delays) {
                 await waitForSync(delay);
-                await preloadUsersFromCSV();
+                await preloadUsersFromCSV({ silent: true });
                 if (typeof isChangeVisible === "function" && isChangeVisible()) {
                     if (currentActiveUser === "carlos") renderAdminUsersList();
                     showToast(successMessage || "Usuarios sincronizados con Google Sheets.");
@@ -1067,46 +1187,68 @@
 
         async function editCardPassword(rowIndex, sistema, usuario) {
             const item = allData.find(row => Number(row.originalIndex) === Number(rowIndex));
-            if (!item) { showToast("No se encontró el registro.", false); return; }
+            if (!item) { showToast("No se encontró el registro.", "error"); return; }
             const isAdmin = currentActiveUser === "carlos";
             if (!item.permitirCambio && !isAdmin) {
-                showToast("Esta contraseña está bloqueada para edición.", false);
+                showToast("Esta contraseña está bloqueada para edición.", "warning");
                 return;
             }
+            document.getElementById("passwordRowIndex").value = String(rowIndex);
+            document.getElementById("passwordSystem").value = sistema;
+            document.getElementById("passwordUsername").value = usuario;
+            document.getElementById("passwordModalSubtitle").textContent = `${usuario} · ${sistema}`;
+            document.getElementById("passwordNewValue").value = "";
+            document.getElementById("passwordConfirmValue").value = "";
+            document.getElementById("passwordNewValue").type = "password";
+            document.getElementById("passwordNewEye").className = "fa-solid fa-eye";
+            const modal = document.getElementById("passwordModal");
+            modal.classList.remove("hidden"); modal.classList.add("flex");
+            setTimeout(() => document.getElementById("passwordNewValue")?.focus(), 80);
+        }
 
-            const nuevaClave = prompt(`Ingrese la nueva contraseña para ${usuario} en ${sistema}:`, item.contrasena || "");
-            if (nuevaClave === null || !nuevaClave.trim()) return;
+        function togglePasswordField(inputId, iconId) {
+            const input = document.getElementById(inputId), icon = document.getElementById(iconId);
+            if (!input || !icon) return;
+            input.type = input.type === "password" ? "text" : "password";
+            icon.className = input.type === "password" ? "fa-solid fa-eye" : "fa-solid fa-eye-slash";
+        }
 
-            showToast("Actualizando contraseña...");
+        async function submitPasswordUpdate(event) {
+            event.preventDefault();
+            const rowIndex = Number(document.getElementById("passwordRowIndex").value);
+            const sistema = document.getElementById("passwordSystem").value;
+            const usuario = document.getElementById("passwordUsername").value;
+            const nuevaClave = document.getElementById("passwordNewValue").value;
+            const confirmacion = document.getElementById("passwordConfirmValue").value;
+            if (!nuevaClave.trim()) { showToast("Escribe la nueva contraseña.", "warning"); return; }
+            if (nuevaClave !== confirmacion) { showToast("Las contraseñas no coinciden.", "error"); document.getElementById("passwordConfirmValue").focus(); return; }
+            const btn = document.getElementById("passwordSubmitBtn");
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Guardando…'; }
+            showToast("Actualizando contraseña…", "loading");
             try {
                 await fetch(SCRIPT_URL, {
-                    method: "POST",
-                    mode: "no-cors",
+                    method: "POST", mode: "no-cors",
                     headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify({
-                        action: "updateCredential",
-                        rowIndex: Number(rowIndex),
-                        sistema: sistema,
-                        usuario: usuario,
-                        nuevaContrasena: nuevaClave.trim(),
-                        actor: currentActiveUser
-                    })
+                    body: JSON.stringify({ action: "updateCredential", rowIndex, sistema, usuario, nuevaContrasena: nuevaClave.trim(), actor: currentActiveUser })
                 });
-                playSound('success');
+                closeModal("passwordModal");
+                playSound("success");
                 await refreshAfterWrite(
-                    () => allData.some(row => Number(row.originalIndex) === Number(rowIndex) && row.contrasena === nuevaClave.trim()),
+                    () => allData.some(row => Number(row.originalIndex) === rowIndex && row.contrasena === nuevaClave.trim()),
                     "Contraseña actualizada y sincronizada.",
                     "La solicitud se envió, pero Google Sheets aún no refleja el cambio. La app seguirá intentando actualizar."
                 );
             } catch (e) {
-                playSound('error');
-                showToast("Error de comunicación", false);
+                playSound("error");
+                showToast("Error de comunicación con el servidor.", "error");
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-floppy-disk mr-2"></i>Guardar clave'; }
             }
         }
 
         async function setAllowChange(rowIndex, allow) {
             if (currentActiveUser !== "carlos") {
-                showToast("Solo el administrador puede cambiar este permiso.", false);
+                showToast("Solo el administrador puede cambiar este permiso.", "error");
                 return;
             }
             const label = allow ? "permitir" : "bloquear";
@@ -1129,16 +1271,18 @@
                     "El permiso se envió, pero todavía no aparece actualizado en Google Sheets."
                 );
             } catch (error) {
-                showToast("No se pudo actualizar el permiso.", false);
+                showToast("No se pudo actualizar el permiso.", "error");
             }
         }
 
         async function deleteCardRow(rowIndex) {
-            if (!confirm("¿Desea eliminar este registro de la hoja de cálculo?")) return;
+            const target = allData.find(item => Number(item.originalIndex) === Number(rowIndex));
+            if (!target) { showToast("No se encontró el registro que deseas eliminar.", "error"); return; }
+            if (!confirm(`¿Desea eliminar el acceso ${target.usuario || "seleccionado"} de ${target.sistema || "este sistema"}?`)) return;
 
-            // No quitamos la tarjeta hasta confirmar que desapareció del CSV.
+            // Confirmamos por identidad además del número de fila, ya que Sheets desplaza filas al borrar.
             playSound('delete');
-            showToast("Eliminando de Google Sheets...");
+            showToast("Eliminando de Google Sheets...", "loading");
             try {
                 await fetch(SCRIPT_URL, {
                     method: "POST",
@@ -1152,26 +1296,21 @@
 
                 playSound('success');
                 await refreshAfterWrite(
-                    () => !allData.some(item => Number(item.originalIndex) === Number(rowIndex)),
+                    () => !allData.some(item => Number(item.originalIndex) === Number(rowIndex) && item.sistema === target.sistema && item.usuario === target.usuario && item.deUsuario === target.deUsuario),
                     "Registro eliminado y sincronizado.",
                     "La eliminación se envió, pero Google Sheets aún no refleja el cambio."
                 );
             } catch (e) {
                 playSound('error');
-                showToast("Error al eliminar", false);
+                showToast("No se pudo completar la eliminación.", "error");
             }
         }
 
         async function adminDeleteUser(u) {
             if (!confirm(`¿Seguro que desea eliminar al usuario ${u.toUpperCase()} (Columna A/B)?`)) return;
 
-            delete USERS_DATABASE[u];
-            if (typeof renderAdminUsersList === 'function') {
-                renderAdminUsersList();
-            }
-
             playSound('delete');
-            showToast("Eliminando usuario de Google Sheets...");
+            showToast("Eliminando usuario de Google Sheets...", "loading");
             try {
                 await fetch(SCRIPT_URL, {
                     method: "POST",
@@ -1188,7 +1327,7 @@
                 );
             } catch (err) {
                 playSound('error');
-                showToast("Error al eliminar usuario", false);
+                showToast("No se pudo eliminar el usuario.", "error");
             }
         }
 
@@ -1197,10 +1336,12 @@
             const newUser = document.getElementById('adminNewUser').value.trim().toLowerCase();
             const newPass = document.getElementById('adminNewPass').value.trim();
 
-            if (!newUser || !newPass) return;
+            if (!newUser || !newPass) { showToast("Completa el usuario y la contraseña.", "warning"); return; }
+            if (Object.prototype.hasOwnProperty.call(USERS_DATABASE, newUser)) { showToast("Ese nombre de usuario ya existe.", "warning"); return; }
+            if (/\s/.test(newUser)) { showToast("El nombre de usuario no debe contener espacios.", "warning"); return; }
 
             playSound('click');
-            showToast("Creando usuario en Google Sheets...");
+            showToast("Creando usuario en Google Sheets...", "loading");
 
             try {
                 await fetch(SCRIPT_URL, {
@@ -1221,17 +1362,20 @@
                 );
             } catch (err) {
                 playSound('error');
-                showToast("Error al guardar usuario", false);
+                showToast("No se pudo guardar el usuario.", "error");
             }
         }
 
         async function adminEditPassword(u) {
             const currentPass = USERS_DATABASE[u] || "";
-            const newPass = prompt(`Ingrese la nueva contraseña para el usuario ${u.toUpperCase()}:`, currentPass);
-            if (!newPass || newPass === currentPass) return;
+            const newPassInput = prompt(`Ingrese la nueva contraseña para el usuario ${u.toUpperCase()}:`, currentPass);
+            if (newPassInput === null) return;
+            const newPass = newPassInput.trim();
+            if (!newPass) { showToast("La contraseña no puede quedar vacía.", "warning"); return; }
+            if (newPass === currentPass) { showToast("La contraseña no cambió.", "info"); return; }
 
             playSound('click');
-            showToast("Actualizando clave de usuario...");
+            showToast("Actualizando clave de usuario...", "loading");
 
             try {
                 await fetch(SCRIPT_URL, {
@@ -1249,7 +1393,7 @@
                 );
             } catch (err) {
                 playSound('error');
-                showToast("Error al actualizar la contraseña", false);
+                showToast("No se pudo actualizar la contraseña.", "error");
             }
         }
 
@@ -1275,6 +1419,7 @@
         function renderSystems(data) {
             const container = document.getElementById('systemsContainer');
             if (!container) return;
+            container.classList.remove('is-loading');
             const total = Array.isArray(data) ? data.length : 0;
             if (!total) {
                 container.innerHTML = `<div class="col-span-full py-16 text-center text-slate-400 font-bold bg-slate-900/60 rounded-3xl border border-slate-800 shadow-xl"><i class="fa-solid fa-folder-open text-3xl mb-3 block text-slate-500"></i>No hay registros que coincidan con la búsqueda.</div>`;
@@ -1338,7 +1483,7 @@
         });
 
         async function copyToClipboard(text, tipo = "contraseña") {
-            if (!text) { showToast("No hay datos para copiar", false); return; }
+            if (!text) { showToast("No hay datos para copiar.", "warning"); return; }
             try {
                 if (navigator.clipboard && window.isSecureContext) {
                     await navigator.clipboard.writeText(String(text));
@@ -1356,7 +1501,7 @@
                 playSound('copy');
                 showToast(`¡${tipo.charAt(0).toUpperCase() + tipo.slice(1)} copiado!`);
             } catch (error) {
-                showToast("El navegador bloqueó el portapapeles", false);
+                showToast("El navegador bloqueó el portapapeles. Revisa los permisos.", "error");
             }
         }
 
@@ -1466,11 +1611,13 @@
             const cnt = document.getElementById('newCentro').value.trim();
             const hoy = new Date().toLocaleDateString('es-SV');
 
-            if (!owner) { showToast("Selecciona el propietario.", false); return; }
-            if (allow === 'si' && !pass) { showToast("Escribe la contraseña.", false); return; }
-            if (allow === 'no' && !sourceRow) { showToast("No hay una contraseña existente seleccionada.", false); return; }
+            if (!owner) { showToast("Selecciona el propietario.", "warning"); return; }
+            if (!sys || !usr) { showToast("Completa el sistema y el usuario.", "warning"); return; }
+            if (allData.some(row => row.deUsuario === owner && row.sistema === sys && row.usuario.toLowerCase() === usr.toLowerCase())) { showToast("Ese acceso ya existe para el propietario seleccionado.", "warning"); return; }
+            if (allow === 'si' && !pass) { showToast("Escribe la contraseña.", "warning"); return; }
+            if (allow === 'no' && !sourceRow) { showToast("No hay una contraseña existente seleccionada.", "warning"); return; }
 
-            showToast("Guardando en Google Sheets...");
+            showToast("Guardando en Google Sheets...", "loading");
             try {
                 await fetch(SCRIPT_URL, {
                     method: "POST",
@@ -1503,31 +1650,82 @@
                 );
             } catch (err) {
                 playSound('error');
-                showToast("Error al guardar", false);
+                showToast("No se pudo guardar el acceso.", "error");
             }
         }
 
-        function showToast(msg, isSuccess = true) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastMsg').innerText = msg;
-            const icon = document.getElementById('toastIcon');
-            icon.className = isSuccess ? 'fa-solid fa-circle-check text-emerald-400 text-xl' : 'fa-solid fa-circle-exclamation text-rose-400 text-xl';
-            toast.classList.remove('translate-y-[-140px]', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-            setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-[-140px]', 'opacity-0');
-            }, 3000);
+        let toastTimer = null;
+        let toastHideTimer = null;
+        let toastQueue = [];
+        let toastBusy = false;
+
+        // Acepta el formato anterior (true/false) y los nuevos tipos: success, error, warning, info, loading.
+        function showToast(message, type = "success", duration = 3600) {
+            const toast = document.getElementById("toast");
+            const msg = document.getElementById("toastMsg");
+            const icon = document.getElementById("toastIcon");
+            const progress = document.getElementById("toastProgress");
+            const close = document.getElementById("toastClose");
+            if (!toast || !msg || !icon) return;
+
+            if (typeof type === "boolean") type = type ? "success" : "error";
+            if (!["success", "error", "warning", "info", "loading"].includes(type)) type = "info";
+            const icons = {
+                success: "fa-solid fa-circle-check",
+                error: "fa-solid fa-circle-exclamation",
+                warning: "fa-solid fa-triangle-exclamation",
+                info: "fa-solid fa-circle-info",
+                loading: "fa-solid fa-spinner fa-spin"
+            };
+            if (toastTimer) clearTimeout(toastTimer);
+            if (toastHideTimer) clearTimeout(toastHideTimer);
+            toast.dataset.type = type;
+            msg.textContent = String(message ?? "");
+            icon.className = icons[type];
+            toast.classList.add("is-visible");
+            toast.setAttribute("role", type === "error" ? "alert" : "status");
+            if (close) close.tabIndex = 0;
+            if (progress) {
+                progress.style.transition = "none";
+                progress.style.transform = "scaleX(1)";
+                progress.style.display = type === "loading" ? "none" : "block";
+                requestAnimationFrame(() => {
+                    progress.style.transition = `transform ${Math.max(1200, duration)}ms linear`;
+                    progress.style.transform = "scaleX(0)";
+                });
+            }
+            if (type === "loading") return;
+            toastTimer = setTimeout(() => hideToast(), Math.max(1800, duration));
         }
+
+        function hideToast() {
+            const toast = document.getElementById("toast");
+            if (!toast) return;
+            toast.classList.remove("is-visible");
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = null;
+        }
+
+        document.getElementById("toastClose")?.addEventListener("click", hideToast);
+
+        // Progreso de navegación sin interferir con el inicio de sesión ni con los datos.
+        document.addEventListener("click", (event) => {
+            const link = event.target.closest("a[href]");
+            if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+            try { const target = new URL(link.href, location.href); if (target.origin === location.origin && target.href !== location.href) startTopProgress(); } catch (_) {}
+        });
+        window.addEventListener("beforeunload", startTopProgress);
+        window.addEventListener("load", finishTopProgress, { once: true });
+
 
         document.getElementById('searchInput').addEventListener('input', refreshView);
         document.getElementById('adminUserFilter').addEventListener('change', refreshView);
 
         // Cerrar ventanas con Escape y al pulsar el fondo del modal.
         document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') ['adminModal', 'createModal'].forEach(closeModal);
+            if (event.key === 'Escape') ['adminModal', 'createModal', 'passwordModal'].forEach(closeModal);
         });
-        ['adminModal', 'createModal'].forEach(id => {
+        ['adminModal', 'createModal', 'passwordModal'].forEach(id => {
             const modal = document.getElementById(id);
             modal.addEventListener('click', event => { if (event.target === modal) closeModal(id); });
         });
