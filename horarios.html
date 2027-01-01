@@ -373,7 +373,11 @@
                     <div class="flex items-center space-x-6">
                         <div>
                             <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1">Periodo Laboral</label>
-                            <input type="month" id="month-picker" value="2026-11" onchange="changeSchedulePeriod()" class="input-neo rounded-xl px-3 py-1.5 text-xs font-bold font-mono text-sky-600 dark:text-sky-300">
+                            <div class="flex items-center gap-1">
+                                <button type="button" onclick="moveScheduleMonth(-1)" class="p-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-sky-500/10" title="Mes anterior" aria-label="Mes anterior">&#9664;</button>
+                                <input type="month" id="month-picker" value="2026-11" onchange="changeSchedulePeriod()" class="input-neo rounded-xl px-3 py-1.5 text-xs font-bold font-mono text-sky-600 dark:text-sky-300 min-w-0">
+                                <button type="button" onclick="moveScheduleMonth(1)" class="p-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-sky-500/10" title="Mes siguiente" aria-label="Mes siguiente">&#9654;</button>
+                            </div>
                         </div>
                         <div>
                             <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1">Meta Horas / Empleado</label>
@@ -1163,6 +1167,15 @@
                 span.innerText = `${shift.code} (${shift.label})`;
                 container.appendChild(span);
             });
+        }
+
+        function moveScheduleMonth(offset) {
+            const picker = document.getElementById("month-picker");
+            if (!picker || !/^\d{4}-(0[1-9]|1[0-2])$/.test(picker.value)) return;
+            const [year, month] = picker.value.split("-").map(Number);
+            const next = new Date(year, month - 1 + offset, 1);
+            picker.value = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}`;
+            changeSchedulePeriod();
         }
 
         function changeSchedulePeriod() {
