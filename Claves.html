@@ -38,7 +38,7 @@
       .watermark-marcenaro{position:fixed;bottom:16px;right:20px;z-index:60;background:rgba(4,25,18,.94);backdrop-filter:blur(15px);border:1px solid rgba(251,191,36,.65);box-shadow:0 0 24px rgba(251,191,36,.25);transition:.35s}
       .watermark-marcenaro:hover{transform:translateY(-5px) scale(1.06);box-shadow:0 0 34px rgba(251,191,36,.5)}
       .login-bg-mesh{background:radial-gradient(circle at 50% 20%,#0b3970 0%,#071a32 43%,#030712 100%);position:relative;overflow:hidden}
-      .login-bg-mesh:before,.login-bg-mesh:after{content:'✦  ❄  ✧  ❄  ✦';position:absolute;color:rgba(255,255,255,.13);font-size:clamp(2rem,6vw,5rem);letter-spacing:1.2rem;white-space:nowrap;animation:drift 22s linear infinite;pointer-events:none}
+      .login-bg-mesh:before,.login-bg-mesh:after{content:'✦  ✧  ✦  ✧  ✦';position:absolute;color:rgba(255,255,255,.13);font-size:clamp(2rem,6vw,5rem);letter-spacing:1.2rem;white-space:nowrap;animation:drift 22s linear infinite;pointer-events:none}
       .login-bg-mesh:before{top:12%;left:-30%}.login-bg-mesh:after{bottom:10%;right:-35%;animation-direction:reverse;color:rgba(251,191,36,.16)}
       @keyframes drift{from{transform:translateX(-10%) rotate(-4deg)}to{transform:translateX(55%) rotate(4deg)}}
       .bg-glow-orb{position:absolute;border-radius:50%;filter:blur(105px);opacity:.34;animation:orbFloat 12s infinite alternate ease-in-out}
@@ -168,7 +168,7 @@
         box-shadow:0 24px 60px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08);
       }
       .holiday-banner:after{
-        content:"✦  ❄  ✧  ❄  ✦";
+        content:"✦  ✧  ✦  ✧  ✦";
         position:absolute;
         right:24px;
         bottom:-22px;
@@ -476,6 +476,18 @@
       }
 
 </style>
+<style id="newyear-2027">
+.login-bg-mesh{min-height:100vh;min-height:100dvh}
+body,#mainApp,.login-bg-mesh{background:radial-gradient(ellipse at 50% 0,#23398a 0,#0b1440 55%,#070d2b 100%)!important}
+header.sticky{background:linear-gradient(105deg,#070d2b,#17265f,#070d2b)!important;border-bottom:2px solid #e7b84b!important}
+.christmas-lights{background:linear-gradient(90deg,#e7b84b22,#e7b84b44,#e7b84b22)!important}
+.christmas-lights span{color:#f6d77a!important}
+#systemsContainer .card-hover-effect>div:first-child{background:linear-gradient(100deg,#0b1440,#23398a,#0b1440)!important;border-bottom:2px solid #e7b84b!important}
+#systemsContainer article{border-color:#e7b84b55!important}
+.holiday-banner{background:#17265f!important;border-color:#e7b84b!important}
+.holiday-title{background:linear-gradient(180deg,#fff7d6,#e7b84b)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+button[type=submit],#adminBtn{background:linear-gradient(135deg,#f6d77a,#d99a2b)!important;color:#0b1440!important}
+</style>
 </head>
 <body class="bg-slate-950 text-slate-800 antialiased min-h-screen relative overflow-x-hidden selection:bg-blue-500 selection:text-white">
     <div id="topProgress" aria-hidden="true"><div class="bar" id="topProgressBar"></div></div>
@@ -490,8 +502,8 @@
     </div>
 
     <div id="snowContainer" class="fixed inset-0 pointer-events-none z-50"></div>
-    <div class="ornament left" aria-hidden="true">🎄</div>
-    <div class="ornament right" aria-hidden="true">🔔</div>
+    <div class="ornament left" aria-hidden="true">✨</div>
+    <div class="ornament right" aria-hidden="true">🥂</div>
 
     <div class="watermark-marcenaro px-4 py-2 rounded-full text-xs font-black text-amber-300 tracking-wider flex items-center gap-2 shadow-2xl">
         <span>By Marcenaro</span>
@@ -551,8 +563,8 @@
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                             <i class="fa-solid fa-key"></i>
                         </span>
-                        <input type="text" id="loginPass" required autocomplete="current-password" placeholder="Ingrese su contraseña" 
-                            class="w-full pl-11 pr-4 py-3.5 bg-white/80 border border-slate-300 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 font-bold shadow-inner">
+                        <input type="password" id="loginPass" required autocomplete="current-password" placeholder="Ingrese su contraseña" 
+                            class="w-full pl-11 pr-4 py-3.5 bg-white/80 border border-slate-300 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 font-bold shadow-inner"><button type="button" onclick="toggleLoginPassword()" aria-label="Mostrar u ocultar contraseña" style="position:absolute;right:14px;top:50%;translate:0 -50%;color:#475569"><i id="loginPassIcon" class="fa-solid fa-eye"></i></button>
                     </div>
                 </div>
 
@@ -572,10 +584,10 @@
     <!-- PANEL PRINCIPAL -->
     <div id="mainApp" style="display: none;" class="min-h-screen bg-slate-950 flex flex-col relative overflow-x-hidden">
         <header class="sticky top-0 z-30 bg-gradient-to-r from-green-950 via-red-950 to-green-950 border-b border-amber-500/40 shadow-2xl backdrop-blur-2xl">
-            <div class="santa-flying">🎅🛷🦌🦌</div>
+            <div class="santa-flying">🎆 ✨ 🥂</div>
             
             <div class="w-full flex justify-between px-6 py-1 bg-black/40 text-xs christmas-lights border-b border-white/5">
-                <span>🔴</span><span>🟢</span><span>🟡</span><span>🔵</span><span>🔴</span><span>🟢</span><span>🟡</span><span>🔵</span>
+                <span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span>
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
@@ -584,14 +596,14 @@
                         🔒
                     </div>
                     <div>
-                        <span class="text-[10px] uppercase tracking-widest text-amber-300 font-black block">❄ ISSS &bull; Edición Navideña ❄</span>
+                        <span class="text-[10px] uppercase tracking-widest text-amber-300 font-black block">ISSS &bull; Año Nuevo 2027</span>
                         <h1 id="userHeaderTitle" class="text-xl sm:text-2xl font-black holiday-title tracking-tight">Cargando...</h1>
                     </div>
                 </div>
                 
-                <div id="christmasCountdown" class="christmas-countdown" role="timer" aria-label="Cuenta regresiva para Navidad 2026">
-                    <span class="text-xl" aria-hidden="true">🎄</span>
-                    <div class="countdown-heading text-[9px] font-black uppercase tracking-wider text-amber-300 leading-tight">Faltan para<br>Navidad</div>
+                <div id="christmasCountdown" class="christmas-countdown" role="timer" aria-label="Cuenta regresiva para el Año Nuevo 2027">
+                    <span class="text-xl" aria-hidden="true">🎆</span>
+                    <div class="countdown-heading text-[9px] font-black uppercase tracking-wider text-amber-300 leading-tight">Faltan para<br>2027</div>
                     <div class="count-unit"><span id="christmasDays" class="count-value">--</span><span class="count-label">Días</span></div>
                     <span class="count-separator">:</span>
                     <div class="count-unit"><span id="christmasHours" class="count-value">--</span><span class="count-label">Horas</span></div>
@@ -640,11 +652,11 @@
             <div class="holiday-banner glass-card-dark rounded-3xl p-6 mb-8 flex flex-col md:flex-row justify-between items-center gap-4 border border-white/10 shadow-2xl">
                 <div>
                     <h2 class="text-lg font-black text-white flex items-center gap-2">
-                        <span class="holiday-title">🎄 Módulos Registrados 🎄</span>
-                        <span class="text-amber-400 animate-spin">❄️</span>
+                        <span class="holiday-title">Módulos Registrados</span>
+                        <span class="text-amber-400 animate-spin">✨</span>
                     </h2>
                     <p class="text-xs text-slate-400 mt-1 font-medium">Gestión y control interactivo de accesos institucionales</p>
-                    <div class="holiday-subline"><span class="dot"></span><span>Temporada de Navidad 2026</span><span>✦</span><span>Felices fiestas</span></div>
+                    <div class="holiday-subline"><span class="dot"></span><span>Año Nuevo 2027</span><span>✦</span><span>Próspero año</span></div>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
                     <!-- FILTRO DE USUARIO PARA ADMINISTRADOR CARLOS -->
@@ -877,10 +889,10 @@
             });
         });
 
-        // Cuenta regresiva hasta el 24/12/2026 a las 00:00, hora local.
+        // Cuenta regresiva hasta el Año Nuevo 2027, hora de El Salvador.
         let christmasTimer = null;
         function updateChristmasCountdown() {
-            const target = new Date(2026, 11, 24, 0, 0, 0, 0);
+            const target = new Date('2027-01-01T00:00:00-06:00');
             const remaining = Math.max(0, target.getTime() - Date.now());
             const days = Math.floor(remaining / 86400000);
             const hours = Math.floor((remaining % 86400000) / 3600000);
@@ -899,14 +911,11 @@
             });
 
             if (remaining === 0) {
-                const heading = document.querySelector("#christmasCountdown .countdown-heading");
-                if (heading) heading.innerHTML = "¡Llegó<br>Navidad!";
-                if (christmasTimer) {
-                    clearInterval(christmasTimer);
-                    christmasTimer = null;
-                }
+                document.getElementById("christmasCountdown").innerHTML = '<strong style="color:#ffe39a">🎆 ¡Feliz Año Nuevo 2027!</strong>';
+                if (christmasTimer) { clearInterval(christmasTimer); christmasTimer = null; }
             }
         }
+
 
         function startChristmasCountdown() {
             updateChristmasCountdown();
@@ -916,10 +925,11 @@
 
         function createSnow() {
             const container = document.getElementById("snowContainer");
-            for (let i = 0; i < 42; i++) {
+            for (let i = 0; i < 30; i++) {
                 const flake = document.createElement("div");
                 flake.className = "snowflake";
-                flake.textContent = ["❄", "❅", "✦", "❄", "✨"][Math.floor(Math.random() * 5)];
+                flake.textContent = ["▮", "●", "✦"][i % 3];
+                flake.style.color = ["#f6d77a", "#fff0bd", "#c9d2e8"][i % 3];
                 flake.style.left = Math.random() * 100 + "vw";
                 flake.style.animationDuration = (Math.random() * 8 + 6) + "s";
                 flake.style.animationDelay = (Math.random() * -14) + "s";
@@ -1077,7 +1087,7 @@
                 }
 
                 playSound('success');
-                showToast(`Bienvenido ${currentActiveUser.toUpperCase()} ❄️`);
+                showToast(`Bienvenido ${currentActiveUser.toUpperCase()} ✨`);
                 loadSheetData();
                 startAutoSync();
             } else {
@@ -1097,7 +1107,12 @@
             syncPending = false;
             syncPendingSilent = true;
             setSyncStatus("Sesión cerrada");
-            allData = []; // Clear in-memory array on logout
+            allData = [];
+            ['systemsContainer','adminUsersList','newPasswordSource','userNotesList'].forEach(id => document.getElementById(id)?.replaceChildren());
+            const filter = document.getElementById('adminUserFilter'); filter.value = 'ALL'; filter.classList.add('hidden');
+            document.getElementById('searchInput').value = '';
+            ['adminModal','createModal','passwordModal'].forEach(closeModal);
+            document.getElementById('createForm').reset(); document.getElementById('passwordUpdateForm').reset();
             document.getElementById('mainApp').style.display = 'none';
             document.getElementById('loginScreen').style.display = 'flex';
             document.getElementById('loginUser').value = '';
@@ -1433,7 +1448,12 @@
             if (!target) { showToast("No se encontró el registro que deseas eliminar.", "error"); return; }
             if (!confirm(`¿Desea eliminar el acceso ${target.usuario || "seleccionado"} de ${target.sistema || "este sistema"}?`)) return;
 
-            // Confirmamos por identidad además del número de fila, ya que Sheets desplaza filas al borrar.
+            // Releer antes de borrar: las filas se desplazan cuando otra persona elimina registros.
+            await loadSheetData({ silent: true });
+            const same = allData.find(i => Number(i.originalIndex) === Number(rowIndex));
+            if (!same || same.sistema !== target.sistema || same.usuario !== target.usuario || same.deUsuario !== target.deUsuario) {
+                showToast("La hoja cambió. Revisa el registro e inténtalo de nuevo.", "warning"); return;
+            }
             playSound('delete');
             showToast("Eliminando de Google Sheets...", "loading");
             try {
@@ -1664,10 +1684,12 @@
             if (!selector) return;
 
             selector.classList.remove('hidden');
+            const previous = selector.value;
             const uniqueUsers = Array.from(new Set(allData.map(item => item.deUsuario))).filter(Boolean);
 
             selector.innerHTML = `<option value="ALL">🔍 Todos los usuarios (Vista Admin)</option>` +
-                uniqueUsers.map(u => `<option value="${u}">👤 Usuario: ${u.toUpperCase()}</option>`).join('');
+                uniqueUsers.map(u => `<option value="${escapeHTML(u)}">👤 Usuario: ${escapeHTML(u.toUpperCase())}</option>`).join('');
+            selector.value = uniqueUsers.includes(previous) ? previous : 'ALL';
         }
 
         function filterByUserOwner() { refreshView(); }
@@ -1895,5 +1917,5 @@
         });
       }
     </script>
-\n</body>
+</body>
 </html>
