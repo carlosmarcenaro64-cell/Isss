@@ -34,7 +34,7 @@ try {
   });
 } catch (error) {
   console.error('[CumpleApp SW] Error inicializando Firebase:', error);
-  // Sin Firebase, la app sigue instalable y disponible sin conexión.
+  throw error;
 }
 
 let lastReceipt = null;
