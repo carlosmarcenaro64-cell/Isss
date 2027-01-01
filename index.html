@@ -1932,7 +1932,9 @@ header.cumple-header{background:linear-gradient(110deg,#062a5e,#00529b,#6d2a8f,#
                             <img id="bPhotoPreview" alt="Vista previa de la foto" hidden>
                         </div>
                         <div class="birthday-photo-picker-actions">
-                            <button type="button" class="birthday-photo-choose" onclick="document.getElementById('bPhotoFile').click()">📷 Elegir foto</button>
+                            <button type="button" class="birthday-photo-choose" onclick="document.getElementById('bPhotoFile').click()">🖼️ Galería</button>
+                            <button type="button" class="birthday-photo-choose" onclick="var c=document.getElementById('bPhotoCamera');c.value='';c.click()">📷 Cámara</button>
+                            <input id="bPhotoCamera" type="file" accept="image/*" capture="environment" onchange="selectBirthdayPhoto(event)" hidden>
                             <button id="bPhotoRemove" type="button" class="birthday-photo-remove" onclick="removeBirthdayPhoto()" hidden>Quitar foto</button>
                             <input id="bPhotoFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="selectBirthdayPhoto(event)" aria-describedby="bPhotoHelp bPhotoStatus" hidden>
                         </div>
@@ -5846,7 +5848,7 @@ header.cumple-header{background:linear-gradient(110deg,#062a5e,#00529b,#6d2a8f,#
     document.getElementById('cumpleCenterRegistration').textContent = ready
       ? '✓ Este dispositivo está registrado para recibir avisos.'
       : window.cumplePushState && window.cumplePushState.message || 'Activa las notificaciones de este dispositivo.';
-    document.getElementById('cumpleCenterEnable').hidden = ready;
+    document.getElementById('cumpleCenterEnable').hidden = ready || !!(window.cumplePushActivo && window.cumplePushActivo());
     document.getElementById('cumpleCenterTestNow').disabled = busy || !ready;
     document.getElementById('cumpleCenterTestClosed').disabled = busy || !ready;
     const info = typeof getCumpleBrowserInfo === 'function' ? getCumpleBrowserInfo() : {};
@@ -5951,6 +5953,11 @@ header.cumple-header{background:linear-gradient(110deg,#062a5e,#00529b,#6d2a8f,#
             window.cumplePushReady = false;
             window.cumplePushState = { phase: 'pending', message: 'Activa los avisos de cumpleaños en este dispositivo.' };
 
+            // Oculta las invitaciones a activar si este dispositivo ya quedó registrado.
+            window.cumplePushActivo = function () {
+                return hasConfirmedRegistration() && !['permission', 'error'].includes((window.cumplePushState || {}).phase);
+            };
+
             function hasConfirmedRegistration() {
                 if (!('Notification' in window) || Notification.permission !== 'granted') return false;
                 try {
@@ -5967,7 +5974,7 @@ header.cumple-header{background:linear-gradient(110deg,#062a5e,#00529b,#6d2a8f,#
                 const box = document.getElementById('cumplePushStatusText');
                 if (box) box.textContent = message;
                 const badge = document.getElementById('notifBadge');
-                if (badge) badge.classList.toggle('hidden', phase === 'ready');
+                if (badge) badge.classList.toggle('hidden', phase === 'ready' || checkingInBackground);
                 const button = document.getElementById('cumplePushTestButton');
                 if (button) button.disabled = phase !== 'ready';
                 window.dispatchEvent(new CustomEvent('cumplepushstatechange'));
@@ -6297,7 +6304,7 @@ header.cumple-header{background:linear-gradient(110deg,#062a5e,#00529b,#6d2a8f,#
             }
 
             function notificationsAreActive() {
-                return ('Notification' in window) && Notification.permission === 'granted' && window.cumplePushReady === true;
+                return ('Notification' in window) && Notification.permission === 'granted' && (window.cumplePushReady === true || !!(window.cumplePushActivo && window.cumplePushActivo()));
             }
 
             function getInstallInstructionText(info) {
