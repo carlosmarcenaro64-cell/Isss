@@ -2141,6 +2141,15 @@ document.addEventListener('error', function (e) {
         localStorage.setItem('cumple_general_birthday_apps_script_url', googleAppsScriptUrl);
 
         // La hoja guarda el nombre. La imagen se sirve desde la carpeta del mismo sitio.
+        function signoZodiacal(fecha) {
+            const p = String(fecha || '').slice(0, 10).split('-');
+            const m = Number(p[1]), d = Number(p[2]);
+            if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) return '';
+            const signos = ['♑ Capricornio','♒ Acuario','♓ Piscis','♈ Aries','♉ Tauro','♊ Géminis','♋ Cáncer','♌ Leo','♍ Virgo','♎ Libra','♏ Escorpio','♐ Sagitario','♑ Capricornio'];
+            const inicio = [20,19,21,20,21,21,23,23,23,23,22,22];
+            return signos[d < inicio[m - 1] ? m - 1 : m];
+        }
+
         function getBirthdayPhotosBaseUrl() {
             const siteBase = typeof document !== 'undefined' ? document.baseURI : self.registration.scope;
             return new URL('./fotos/cumpleanos/', siteBase).href;
@@ -3355,6 +3364,7 @@ document.addEventListener('error', function (e) {
                             </div>
                             <div class="cumple-feature-actions">
                                 <span class="cumple-category-chip"><i class="fa-regular fa-heart" aria-hidden="true"></i>${birthdayPhotoAttribute(b.category || 'Otro')}</span>
+                                <span class="cumple-category-chip">${signoZodiacal(b.date)}</span>
                                 <button type="button" class="cumple-feature-link" onclick="openBirthdayInfoPopup(${b.originalIndex})" aria-label="Ver detalles de ${name}">Ver detalles <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
                             </div>
                         </div>
@@ -3582,7 +3592,7 @@ document.addEventListener('error', function (e) {
             }
 
             nameBox.textContent = name;
-            dateBox.textContent = formatBirthdayProfileDate(person.date);
+            dateBox.textContent = [formatBirthdayProfileDate(person.date), signoZodiacal(person.date)].filter(Boolean).join(' · ');
             categoryBox.textContent = person.category || 'Sin categoría';
             notesBox.textContent = person.notes || 'Sin nota registrada.';
 
@@ -3725,7 +3735,7 @@ document.addEventListener('error', function (e) {
                         <div class="cumple-card-top">
                             <div class="cumple-card-person">
                                 <div class="cumple-card-avatar">${avatar}</div>
-                                <div class="cumple-card-identity"><h4>${name}</h4><p class="cumple-card-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i>${dateText}${age}</p></div>
+                                <div class="cumple-card-identity"><h4>${name}</h4><p class="cumple-card-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i>${dateText}${age} · ${signoZodiacal(b.date)}</p></div>
                             </div>
                             <div class="cumple-card-actions">
                                 <button type="button" onclick="event.stopPropagation();editBirthday(${b.originalIndex})" aria-label="Editar a ${name}" title="Editar"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
