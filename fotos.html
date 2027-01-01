@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revisar fotos</title>
+<style>body{font:16px system-ui;max-width:700px;margin:auto;padding:20px}li{margin:8px 0}</style>
+<h1>Revisión de fotos</h1><p id="r">Revisando…</p><ul id="l"></ul>
+<script>
+const HOJA='https://docs.google.com/spreadsheets/d/e/2PACX-1vRIS56Nu-Eeh2jb1eyYu_7uqOGl8Qb_LXh5c48gD8iJYZw4RlCEsKidBaZ1zorpbjlpoeLOegNPucQS/pub?gid=0&single=true&output=csv';
+function csv(t){const f=[[]];let c='',q=false;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x=='"'){if(t[i+1]=='"'){c+=x;i++}else q=false}else c+=x}else if(x=='"')q=true;else if(x==',')f.at(-1).push(c),c='';else if(x=='\n')f.at(-1).push(c.replace(/\r$/,'')),c='',f.push([]);else c+=x}f.at(-1).push(c);return f}
+const carga=u=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(true);i.onerror=()=>ok(false);i.src=u});
+(async()=>{try{
+const [h,...filas]=csv(await (await fetch(HOJA,{cache:'no-store'})).text());
+const col=re=>h.findIndex(x=>re.test(x));const n=Math.max(col(/nombre|name/i),0),p=col(/foto|photo|imagen/i);
+if(p<0){r.textContent='La hoja no tiene columna de foto. Columnas: '+h.join(', ');return}
+let mal=0,total=0;
+for(const f of filas){if(!f[n])continue;total++;let v=(f[p]||'').trim(),m='';
+if(!v)m='no tiene foto en la hoja';else{
+if(/^[a-f0-9-]{36}$/i.test(v))v+='.jpg';
+const u=/^https?:/i.test(v)?v:'fotos/cumpleanos/'+encodeURIComponent(v.replace(/^(\.\/)?fotos\/cumpleanos\//,''));
+if(!await carga(u))m=/drive\.google|photos\.(google|app)/i.test(v)?'enlace de Google Drive o Fotos, no sirve como imagen':'no carga: "'+v+'" (revisa nombre, extensión y mayúsculas)'}
+if(m){mal++;const li=document.createElement('li');li.textContent=f[n]+': '+m;l.append(li)}}
+r.textContent=mal+' de '+total+' registros sin foto visible.';
+}catch(e){r.textContent='No se pudo leer la hoja: '+e.message}})();
+</script></html>

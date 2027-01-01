@@ -1643,6 +1643,18 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible,input:focus-vis
 @media(max-width:400px) { .cumple-notification-center { padding:18px; } .cumple-notice-actions { grid-template-columns:1fr; } }
 
 </style>
+<script>
+// Si una foto no carga desde el sitio, se reintenta una vez desde el repositorio.
+document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG' || img.dataset.reintento) return;
+    var base = new URL('./fotos/cumpleanos/', document.baseURI).href;
+    if (img.src.indexOf(base) !== 0) return;
+    img.dataset.reintento = '1';
+    e.stopPropagation();
+    img.src = 'https://raw.githubusercontent.com/carlosmarcenaro64-cell/Isss/main/fotos/cumpleanos/' + img.src.slice(base.length);
+}, true);
+</script>
 </head>
 <body class="h-full bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 flex flex-col font-sans antialiased transition-colors duration-500 overflow-x-hidden relative">
 <div id="cumpleNeonAmbient" aria-hidden="true"><span class="cumple-neon-mote" style="--mote-x:6%;--mote-y:18%;--mote-size:4px;--mote-color:#ef6dc7;--mote-delay:-0s;--mote-speed:8s"></span><span class="cumple-neon-mote" style="--mote-x:94%;--mote-y:24%;--mote-size:5px;--mote-color:#8de4e5;--mote-delay:-1s;--mote-speed:9s"></span><span class="cumple-neon-mote" style="--mote-x:3%;--mote-y:57%;--mote-size:7px;--mote-color:#ae8eff;--mote-delay:-2s;--mote-speed:10s"></span><span class="cumple-neon-mote" style="--mote-x:90%;--mote-y:76%;--mote-size:4px;--mote-color:#ff97ca;--mote-delay:-3s;--mote-speed:11s"></span><span class="cumple-neon-mote" style="--mote-x:14%;--mote-y:87%;--mote-size:4px;--mote-color:#9e9dff;--mote-delay:-4s;--mote-speed:8s"></span><span class="cumple-neon-mote" style="--mote-x:83%;--mote-y:9%;--mote-size:5px;--mote-color:#ffc384;--mote-delay:-5s;--mote-speed:9s"></span><span class="cumple-neon-mote" style="--mote-x:41%;--mote-y:5%;--mote-size:3px;--mote-color:#f27bcc;--mote-delay:-6s;--mote-speed:10s"></span><span class="cumple-neon-mote" style="--mote-x:97%;--mote-y:51%;--mote-size:4px;--mote-color:#9989ee;--mote-delay:-7s;--mote-speed:11s"></span><span class="cumple-neon-mote" style="--mote-x:24%;--mote-y:42%;--mote-size:3px;--mote-color:#6adadb;--mote-delay:-8s;--mote-speed:8s"></span></div>
