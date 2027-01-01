@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recordatorio de Cumpleaños</title>
+    <title>CumpleApp ISSS HMQ</title>
     <script>
         try { document.documentElement.classList.toggle('cumple-neon', localStorage.getItem('cumple_general_cumpleapp_neon_enabled') !== 'off'); } catch (_) {}
     </script>
@@ -11,14 +11,14 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
     <!-- PWA: manifest real para instalación como aplicación -->
     <link rel="manifest" href="manifest.webmanifest">
-    <meta name="theme-color" content="#ec4899">
+    <meta name="theme-color" content="#00529b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="CumpleApp">
-    <meta name="application-name" content="CumpleApp">
+    <meta name="apple-mobile-web-app-title" content="CumpleApp ISSS HMQ">
+    <meta name="application-name" content="CumpleApp ISSS HMQ">
     <meta name="format-detection" content="telephone=no">
-    <meta name="msapplication-TileColor" content="#ec4899">
+    <meta name="msapplication-TileColor" content="#00529b">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <!-- Estilos de interfaz integrados: no se compilan al abrir la app. -->
@@ -1287,7 +1287,7 @@
 
 
 /* CUMPLEAPP DESIGN 2026-10-02 */
-/* CumpleApp · una agenda para celebrar, en teléfono y computadora. */
+/* CumpleApp ISSS HMQ · una agenda para celebrar, en teléfono y computadora. */
 :root {
   --ui-bg:#fff9fc; --ui-panel:#fff; --ui-ink:#282238; --ui-muted:#796f85;
   --ui-line:#eee5f0; --ui-soft:#f8f2fa; --ui-pink:#da287f; --ui-purple:#7851d5;
@@ -1655,6 +1655,24 @@ document.addEventListener('error', function (e) {
     img.src = 'https://raw.githubusercontent.com/carlosmarcenaro64-cell/Isss/main/fotos/cumpleanos/' + img.src.slice(base.length);
 }, true);
 </script>
+<style id="hmq-estilo">
+header.cumple-header{background:linear-gradient(110deg,#062a5e,#00529b,#6d2a8f,#00529b,#062a5e)!important;background-size:300% 100%;animation:hmqCielo 14s ease infinite;border:0;border-bottom:3px solid #ffc94d}
+.cumple-brand h1,.cumple-brand p{color:#fff!important}.cumple-brand p{opacity:.85}
+.cumple-brand h1{text-shadow:0 2px 12px #0006}
+#cumpleWelcomeTitle span{background:linear-gradient(90deg,#e0247a,#f59e0b,#00529b,#e0247a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:hmqCielo 5s linear infinite}
+.cumple-card-identity h4{font-size:1.08rem}
+.cumple-card-avatar{box-shadow:0 0 0 3px #fff,0 0 0 5px #ffc94d;border-radius:50%!important;overflow:hidden}
+.cumple-card-top{transition:transform .25s}.cumple-card-top:hover{transform:translateY(-3px)}
+.cumple-card-avatar:hover{animation:hmqMeneo .6s ease}
+.hmq-entra{animation:hmqEntra .6s cubic-bezier(.2,.9,.3,1.3) backwards}
+.hmq-globo{position:fixed;bottom:-90px;width:34px;height:44px;border-radius:50%;opacity:.5;pointer-events:none;z-index:1;animation:hmqSube linear infinite}
+.hmq-globo::after{content:"";position:absolute;left:50%;top:100%;height:34px;border-left:1px solid #8886}
+@keyframes hmqCielo{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes hmqMeneo{25%{transform:rotate(-9deg) scale(1.08)}75%{transform:rotate(9deg) scale(1.08)}}
+@keyframes hmqEntra{from{opacity:0;transform:translateY(28px) scale(.95)}}
+@keyframes hmqSube{to{transform:translate(40px,-120vh) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){header.cumple-header,#cumpleWelcomeTitle span,.hmq-entra{animation:none}.hmq-globo{display:none}}
+</style>
 </head>
 <body class="h-full bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 flex flex-col font-sans antialiased transition-colors duration-500 overflow-x-hidden relative">
 <div id="cumpleNeonAmbient" aria-hidden="true"><span class="cumple-neon-mote" style="--mote-x:6%;--mote-y:18%;--mote-size:4px;--mote-color:#ef6dc7;--mote-delay:-0s;--mote-speed:8s"></span><span class="cumple-neon-mote" style="--mote-x:94%;--mote-y:24%;--mote-size:5px;--mote-color:#8de4e5;--mote-delay:-1s;--mote-speed:9s"></span><span class="cumple-neon-mote" style="--mote-x:3%;--mote-y:57%;--mote-size:7px;--mote-color:#ae8eff;--mote-delay:-2s;--mote-speed:10s"></span><span class="cumple-neon-mote" style="--mote-x:90%;--mote-y:76%;--mote-size:4px;--mote-color:#ff97ca;--mote-delay:-3s;--mote-speed:11s"></span><span class="cumple-neon-mote" style="--mote-x:14%;--mote-y:87%;--mote-size:4px;--mote-color:#9e9dff;--mote-delay:-4s;--mote-speed:8s"></span><span class="cumple-neon-mote" style="--mote-x:83%;--mote-y:9%;--mote-size:5px;--mote-color:#ffc384;--mote-delay:-5s;--mote-speed:9s"></span><span class="cumple-neon-mote" style="--mote-x:41%;--mote-y:5%;--mote-size:3px;--mote-color:#f27bcc;--mote-delay:-6s;--mote-speed:10s"></span><span class="cumple-neon-mote" style="--mote-x:97%;--mote-y:51%;--mote-size:4px;--mote-color:#9989ee;--mote-delay:-7s;--mote-speed:11s"></span><span class="cumple-neon-mote" style="--mote-x:24%;--mote-y:42%;--mote-size:3px;--mote-color:#6adadb;--mote-delay:-8s;--mote-speed:8s"></span></div>
@@ -1679,8 +1697,8 @@ document.addEventListener('error', function (e) {
                 </div>
                 <div>
                     <h1 class="text-xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-                        CumpleApp 
-                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold tracking-normal animate-pulse shadow-sm">Pro ✨</span>
+                        CumpleApp ISSS HMQ 
+                        
                     </h1>
                     <p class="text-xs text-slate-500 dark:text-slate-400">Nunca olvides una fecha especial</p>
                 </div>
@@ -1696,7 +1714,7 @@ document.addEventListener('error', function (e) {
                 <button onclick="triggerPartyConfetti()" class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60 hover:bg-amber-100 dark:hover:bg-amber-900/40 flex items-center justify-center transition-all shadow-sm transform hover:scale-110 active:scale-95 group" title="¡Lanzar Confeti!">
                     <i class="fa-solid fa-wand-magic-sparkles text-sm transition-transform group-hover:rotate-45 group-hover:scale-125"></i>
                 </button>
-                <button onclick="shareCumpleApp()" id="shareAppBtn" style="display:none;" class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 text-cyan-600 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/60 hover:bg-cyan-100 dark:hover:bg-cyan-900/40 items-center justify-center transition-all shadow-sm transform hover:scale-110 active:scale-95 group" title="Compartir CumpleApp">
+                <button onclick="shareCumpleApp()" id="shareAppBtn" style="display:none;" class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 text-cyan-600 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/60 hover:bg-cyan-100 dark:hover:bg-cyan-900/40 items-center justify-center transition-all shadow-sm transform hover:scale-110 active:scale-95 group" title="Compartir CumpleApp ISSS HMQ">
                     <i class="fa-solid fa-share-nodes text-sm transition-transform group-hover:scale-125 group-hover:rotate-6"></i>
                 </button>
                 <button onclick="openInstallModal()" class="w-10 h-10 rounded-xl bg-pink-50 dark:bg-pink-950/40 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-800/60 hover:bg-pink-100 dark:hover:bg-pink-900/40 flex items-center justify-center transition-all shadow-sm transform hover:scale-110 active:scale-95 group" title="Instalar App">
@@ -1922,7 +1940,7 @@ document.addEventListener('error', function (e) {
                     <p id="bPhotoHelp" class="birthday-photo-help">La primera foto no necesita clave. Para cambiar o quitar una foto guardada, sí. JPG, PNG o WebP, hasta 12 MB. Se subirá a GitHub al guardar y será pública; puede tardar unos minutos en aparecer.</p>
                     <div id="bPhotoKeyBox" class="birthday-photo-key" hidden>
                         <label for="bPhotoUploadKey" class="birthday-photo-label">Clave para cambiar o quitar la foto</label>
-                        <input type="password" id="bPhotoUploadKey" autocomplete="off" minlength="24" maxlength="160" spellcheck="false" placeholder="Tu clave de CumpleApp" aria-describedby="bPhotoKeyHelp">
+                        <input type="password" id="bPhotoUploadKey" autocomplete="off" minlength="24" maxlength="160" spellcheck="false" placeholder="Tu clave de CumpleApp ISSS HMQ" aria-describedby="bPhotoKeyHelp">
                         <p id="bPhotoKeyHelp" class="birthday-photo-help">Usa la misma clave que antes utilizabas para subir fotos. Solo autoriza este cambio.</p>
                     </div>
                     <p id="bPhotoStatus" class="birthday-photo-status" role="status" aria-live="polite"></p>
@@ -1949,8 +1967,8 @@ document.addEventListener('error', function (e) {
         <form id="birthdayDeleteForm" onsubmit="confirmDeleteBirthday(event)">
             <h3 id="birthdayDeleteTitle">Eliminar cumpleañero</h3>
             <p id="birthdayDeleteDescription">Se eliminará el cumpleaños de <strong id="birthdayDeleteName"></strong>. Escribe tu clave para confirmar.</p>
-            <label for="birthdayDeleteKey">Clave de CumpleApp</label>
-            <input id="birthdayDeleteKey" type="password" autocomplete="off" required minlength="24" maxlength="160" spellcheck="false" placeholder="Tu clave de CumpleApp" aria-describedby="birthdayDeleteStatus">
+            <label for="birthdayDeleteKey">Clave de CumpleApp ISSS HMQ</label>
+            <input id="birthdayDeleteKey" type="password" autocomplete="off" required minlength="24" maxlength="160" spellcheck="false" placeholder="Tu clave de CumpleApp ISSS HMQ" aria-describedby="birthdayDeleteStatus">
             <p id="birthdayDeleteStatus" role="status" aria-live="polite"></p>
             <div class="birthday-delete-actions">
                 <button type="button" onclick="closeBirthdayDeleteDialog()">Cancelar</button>
@@ -1984,7 +2002,7 @@ document.addEventListener('error', function (e) {
                     🎊 Entrar y celebrar
                 </button>
                 <button type="button" class="birthday-entry-skip" onclick="closeBirthdayEntry(false)">
-                    Entrar a CumpleApp
+                    Entrar a CumpleApp ISSS HMQ
                 </button>
             </div>
 
@@ -2044,7 +2062,7 @@ document.addEventListener('error', function (e) {
             </div>
             
             <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">
-                Lleva CumpleApp siempre contigo en tu pantalla de inicio como una aplicación independiente.
+                Lleva CumpleApp ISSS HMQ siempre contigo en tu pantalla de inicio como una aplicación independiente.
             </p>
 
             <div id="nativeInstallSection" class="hidden mb-4 p-4 rounded-2xl bg-pink-50 dark:bg-pink-950/30 border border-pink-100 dark:border-pink-900/50 text-center">
@@ -2069,7 +2087,7 @@ document.addEventListener('error', function (e) {
                     <ol class="text-xs text-slate-500 dark:text-slate-400 space-y-1 pl-6 list-decimal">
                         <li>Toca <strong>Compartir</strong> <i class="fa-solid fa-arrow-up-from-bracket inline text-blue-500"></i>.</li>
                         <li>Busca <strong>Agregar a pantalla de inicio</strong>.</li>
-                        <li>Toca <strong>Agregar</strong> y luego abre CumpleApp desde el nuevo icono.</li>
+                        <li>Toca <strong>Agregar</strong> y luego abre CumpleApp ISSS HMQ desde el nuevo icono.</li>
                         <li>Ya dentro de la app, activa las <strong>notificaciones</strong>.</li>
                     </ol>
                     <p class="text-[11px] text-slate-400 mt-2">
@@ -2114,7 +2132,7 @@ document.addEventListener('error', function (e) {
 
                 <div id="installAlreadyInstalled" class="hidden p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50 text-center">
                     <div class="text-2xl mb-1">✅</div>
-                    <div class="text-sm font-bold text-emerald-700 dark:text-emerald-300">CumpleApp ya está abierta como aplicación</div>
+                    <div class="text-sm font-bold text-emerald-700 dark:text-emerald-300">CumpleApp ISSS HMQ ya está abierta como aplicación</div>
                     <div class="text-xs text-emerald-600/80 dark:text-emerald-400/80 mt-1">Ya puedes activar las notificaciones.</div>
                 </div>
             </div>
@@ -2455,7 +2473,7 @@ document.addEventListener('error', function (e) {
             if (detected) {
                 detected.innerHTML =
                     info.isStandalone
-                        ? '📱 <strong>CumpleApp está en modo aplicación.</strong>'
+                        ? '📱 <strong>CumpleApp ISSS HMQ está en modo aplicación.</strong>'
                         : `🌐 Navegador detectado: <strong>${info.browser}</strong>`;
             }
 
@@ -2509,8 +2527,8 @@ document.addEventListener('error', function (e) {
 
             if (typeof showCustomModal === 'function') {
                 showCustomModal(
-                    '🎉 CumpleApp instalada',
-                    'Ya puedes abrir CumpleApp desde tu pantalla de inicio como una aplicación.'
+                    '🎉 CumpleApp ISSS HMQ instalada',
+                    'Ya puedes abrir CumpleApp ISSS HMQ desde tu pantalla de inicio como una aplicación.'
                 );
             }
         });
@@ -2581,8 +2599,8 @@ document.addEventListener('error', function (e) {
 
             const appUrl = 'https://carlosmarcenaro64-cell.github.io/Isss/';
             const shareData = {
-                title: 'CumpleApp 🎂',
-                text: 'Te comparto CumpleApp, una app para recordar cumpleaños y fechas especiales. 🎉',
+                title: 'CumpleApp ISSS HMQ 🎂',
+                text: 'Te comparto CumpleApp ISSS HMQ, una app para recordar cumpleaños y fechas especiales. 🎉',
                 url: appUrl
             };
 
@@ -2627,11 +2645,11 @@ document.addEventListener('error', function (e) {
                 if (typeof playSuccessSound === 'function') playSuccessSound();
                 showCustomModal(
                     '🔗 Enlace copiado',
-                    'El enlace de CumpleApp quedó copiado. Ahora puedes pegarlo en WhatsApp, Messenger, correo o donde quieras.'
+                    'El enlace de CumpleApp ISSS HMQ quedó copiado. Ahora puedes pegarlo en WhatsApp, Messenger, correo o donde quieras.'
                 );
             } else {
                 showCustomModal(
-                    'Compartir CumpleApp',
+                    'Compartir CumpleApp ISSS HMQ',
                     'Comparte este enlace: ' + appUrl
                 );
             }
@@ -2670,7 +2688,7 @@ document.addEventListener('error', function (e) {
             const info = getCumpleBrowserInfo();
 
             if (info.isStandalone) {
-                showCustomModal('✅ Ya está instalada', 'CumpleApp ya está abierta como aplicación.');
+                showCustomModal('✅ Ya está instalada', 'CumpleApp ISSS HMQ ya está abierta como aplicación.');
                 return;
             }
 
@@ -2682,7 +2700,7 @@ document.addEventListener('error', function (e) {
                     if (outcome === 'accepted') {
                         playInstallSound();
                         showCustomModal(
-                            '📲 Instalando CumpleApp',
+                            '📲 Instalando CumpleApp ISSS HMQ',
                             'Confirma la instalación y luego podrás abrirla desde tu pantalla de inicio.'
                         );
                     }
@@ -2819,7 +2837,7 @@ document.addEventListener('error', function (e) {
             const note = getBirthdayNoteSnippet(birthday);
             const photo = getBirthdayPhotoForNotification(birthday);
 
-            let title = '🎂 CumpleApp';
+            let title = '🎂 CumpleApp ISSS HMQ';
             let body = '';
 
             if (type === '7d') {
@@ -3093,7 +3111,7 @@ document.addEventListener('error', function (e) {
                     type: content.type
                 },
                 actions: [
-                    { action: 'open', title: 'Abrir CumpleApp' },
+                    { action: 'open', title: 'Abrir CumpleApp ISSS HMQ' },
                     { action: 'view', title: 'Ver cumpleaños' }
                 ]
             };
@@ -4028,7 +4046,7 @@ document.addEventListener('error', function (e) {
                 if (url.href !== getBirthdayPhotoRepositoryBaseUrl() + encodeURIComponent(filename) ||
                     (result.filename && result.filename !== filename) ||
                     (result.path && result.path !== 'fotos/cumpleanos/' + filename)) {
-                    throw new Error('La foto se guardó en otra carpeta. Revisa la configuración de fotos de CumpleApp antes de continuar.');
+                    throw new Error('La foto se guardó en otra carpeta. Revisa la configuración de fotos de CumpleApp ISSS HMQ antes de continuar.');
                 }
                 // Solo este nombre se guarda en la hoja y en los datos locales.
                 pending.uploadedFileName = filename;
@@ -4092,7 +4110,7 @@ document.addEventListener('error', function (e) {
             const needsKey = updateBirthdayPhotoKeyRequirement();
             const uploadKey = needsKey ? document.getElementById('bPhotoUploadKey').value : '';
             if (needsKey && (uploadKey.length < 24 || uploadKey.length > 160)) {
-                setBirthdayPhotoStatus('Escribe tu clave de CumpleApp para autorizar este cambio de foto.', 'error');
+                setBirthdayPhotoStatus('Escribe tu clave de CumpleApp ISSS HMQ para autorizar este cambio de foto.', 'error');
                 document.getElementById('bPhotoUploadKey').focus();
                 return;
             }
@@ -4214,7 +4232,7 @@ document.addEventListener('error', function (e) {
             const uploadKey = document.getElementById('birthdayDeleteKey').value;
             const status = document.getElementById('birthdayDeleteStatus');
             if (uploadKey.length < 24 || uploadKey.length > 160) {
-                status.textContent = 'Escribe tu clave de CumpleApp para eliminar este cumpleaños.';
+                status.textContent = 'Escribe tu clave de CumpleApp ISSS HMQ para eliminar este cumpleaños.';
                 return;
             }
             birthdaySaveInProgress = true;
@@ -4693,7 +4711,7 @@ document.addEventListener('error', function (e) {
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;position:sticky;top:-22px;background:#fff;padding-top:22px;padding-bottom:8px;z-index:2;">
                 <div>
                     <div style="font-weight:800;font-size:18px;color:#0f172a;">Panel de pruebas</div>
-                    <div style="font-size:12px;color:#94a3b8;margin-top:3px;">Diagnóstico y pruebas privadas de CumpleApp</div>
+                    <div style="font-size:12px;color:#94a3b8;margin-top:3px;">Diagnóstico y pruebas privadas de CumpleApp ISSS HMQ</div>
                 </div>
                 <button id="closeTestSettingsBtn" type="button" style="border:none;background:#f1f5f9;width:34px;height:34px;border-radius:50%;cursor:pointer;color:#64748b;flex:0 0 auto;">
                     <i class="fa-solid fa-xmark" style="pointer-events:none;"></i>
@@ -4712,7 +4730,7 @@ document.addEventListener('error', function (e) {
                 <button id="testServerStatusBtn" type="button" style="border:none;border-radius:13px;padding:11px;background:#f0fdf4;color:#15803d;font-weight:750;cursor:pointer;text-align:left;">🌐 Estado del servidor</button>
                 <button id="testPushRegisterBtn" type="button" style="border:none;border-radius:13px;padding:11px;background:#ecfeff;color:#0e7490;font-weight:750;cursor:pointer;text-align:left;">📡 Registrar/Revisar Push</button>
                 <button id="testRealServerPushBtn" type="button" style="border:none;border-radius:13px;padding:11px;background:#fdf4ff;color:#a21caf;font-weight:750;cursor:pointer;text-align:left;">🔥 Push real desde Firebase</button>
-                <button id="testClosedAppPushBtn" type="button" style="grid-column:1/-1;border:none;border-radius:13px;padding:12px;background:#fff1f2;color:#be123c;font-weight:900;cursor:pointer;text-align:left;">🚪 Probar con CumpleApp cerrada (1 min)</button>
+                <button id="testClosedAppPushBtn" type="button" style="grid-column:1/-1;border:none;border-radius:13px;padding:12px;background:#fff1f2;color:#be123c;font-weight:900;cursor:pointer;text-align:left;">🚪 Probar con CumpleApp ISSS HMQ cerrada (1 min)</button>
                 <button id="testTriggerStatusBtn" type="button" style="border:none;border-radius:13px;padding:11px;background:#fffbeb;color:#a16207;font-weight:750;cursor:pointer;text-align:left;">🕒 Revisar trigger 5 min</button>
                 <button id="repairTriggerBtn" type="button" style="border:none;border-radius:13px;padding:11px;background:#ecfdf5;color:#047857;font-weight:750;cursor:pointer;text-align:left;">🛠️ Activar/Reparar trigger</button>
                 <button id="testBackgroundNotificationBtn" type="button" style="border:none;border-radius:13px;padding:11px;background:#eef2ff;color:#4338ca;font-weight:750;cursor:pointer;text-align:left;">📲 Notificación Service Worker</button>
@@ -4760,7 +4778,7 @@ document.addEventListener('error', function (e) {
             </div>
 
             <div style="margin-top:14px;padding:10px 12px;border-radius:13px;background:#fff7ed;color:#9a3412;font-size:11px;line-height:1.45;">
-                <strong>Nota:</strong> estas pruebas no modifican tus cumpleaños. <strong>Push real desde Firebase</strong> prueba Apps Script → Firebase → dispositivo. <strong>Probar con CumpleApp cerrada</strong> programa un aviso para aproximadamente 1 minuto después: toca el botón y cierra completamente la app/pestaña para verificar el segundo plano.
+                <strong>Nota:</strong> estas pruebas no modifican tus cumpleaños. <strong>Push real desde Firebase</strong> prueba Apps Script → Firebase → dispositivo. <strong>Probar con CumpleApp ISSS HMQ cerrada</strong> programa un aviso para aproximadamente 1 minuto después: toca el botón y cierra completamente la app/pestaña para verificar el segundo plano.
             </div>
         </div>
     </div>
@@ -4946,7 +4964,7 @@ document.addEventListener('error', function (e) {
                             : `${d.lastAutomaticCheckAgeMinutes} min`;
 
                     setPanelStatus(`
-                        <div style="font-weight:900;margin-bottom:6px;">🌐 Servidor de CumpleApp</div>
+                        <div style="font-weight:900;margin-bottom:6px;">🌐 Servidor de CumpleApp ISSS HMQ</div>
                         🕐 Hora servidor: <strong>${d.serverTime || '-'}</strong><br>
                         🔥 Firebase servidor: <strong>${cfg.projectId && cfg.clientEmail && cfg.privateKey ? 'Configurado' : 'Incompleto'}</strong><br>
                         📱 Dispositivos activos: <strong>${d.activeDevices ?? 0}</strong><br>
@@ -5040,7 +5058,7 @@ document.addEventListener('error', function (e) {
                     setPanelStatus(`
                         <div style="font-weight:900;font-size:13px;margin-bottom:5px;">🚪 PRUEBA PROGRAMADA</div>
                         ✅ El servidor enviará un Push en aproximadamente <strong>1 minuto</strong>.<br>
-                        <strong>Ahora cierra completamente CumpleApp o esta pestaña.</strong><br>
+                        <strong>Ahora cierra completamente CumpleApp ISSS HMQ o esta pestaña.</strong><br>
                         Si la notificación llega con la app cerrada, queda comprobado el Push real en segundo plano en este dispositivo.
                     `, 'ok');
                 } catch (error) {
@@ -5062,7 +5080,7 @@ document.addEventListener('error', function (e) {
                     setPanelStatus(
                         `✅ <strong>Trigger automático saludable.</strong><br>` +
                         `Configurado cada 5 minutos y la última revisión fue hace ${d.lastAutomaticCheckAgeMinutes} min.<br>` +
-                        `No necesita que abras CumpleApp.`,
+                        `No necesita que abras CumpleApp ISSS HMQ.`,
                         'ok'
                     );
                 } else if (trigger.exists && trigger.intervalMinutes === 5) {
@@ -5089,7 +5107,7 @@ document.addEventListener('error', function (e) {
 
                     if (result && result.status === 'success') {
                         setPanelStatus(
-                            '✅ Trigger creado/reparado. Apps Script revisará los recordatorios automáticamente cada 5 minutos, aunque CumpleApp esté cerrada.',
+                            '✅ Trigger creado/reparado. Apps Script revisará los recordatorios automáticamente cada 5 minutos, aunque CumpleApp ISSS HMQ esté cerrada.',
                             'ok'
                         );
                     } else {
@@ -5196,7 +5214,7 @@ document.addEventListener('error', function (e) {
 
                 lines.push(
                     ready
-                        ? '<br><strong style="font-size:13px;">✅ CONFIGURACIÓN LISTA PARA PUSH EN SEGUNDO PLANO</strong><br>Haz además la prueba “CumpleApp cerrada (1 min)” para comprobar este dispositivo de extremo a extremo.'
+                        ? '<br><strong style="font-size:13px;">✅ CONFIGURACIÓN LISTA PARA PUSH EN SEGUNDO PLANO</strong><br>Haz además la prueba “CumpleApp ISSS HMQ cerrada (1 min)” para comprobar este dispositivo de extremo a extremo.'
                         : '<br><strong>⚠️ Aún hay puntos pendientes.</strong> Corrige los ❌ y vuelve a ejecutar el diagnóstico.'
                 );
 
@@ -5357,7 +5375,7 @@ document.addEventListener('error', function (e) {
                     renotify: false,
                     data: { url: location.href, name: content.name, type: content.type },
                     actions: [
-                        { action: 'open', title: 'Abrir CumpleApp' },
+                        { action: 'open', title: 'Abrir CumpleApp ISSS HMQ' },
                         { action: 'view', title: 'Ver cumpleaños' }
                     ]
                 };
@@ -5445,7 +5463,7 @@ document.addEventListener('error', function (e) {
                 }
 
                 await showPanelNotification(
-                    '📲 CumpleApp - Segundo plano',
+                    '📲 CumpleApp ISSS HMQ - Segundo plano',
                     'Esta prueba usa el Service Worker del dispositivo.',
                     'panel-service-worker'
                 );
@@ -5792,7 +5810,7 @@ document.addEventListener('error', function (e) {
     <div><small>SIEMPRE A TIEMPO</small><h2 id="cumpleNotificationCenterTitle">Tus notificaciones</h2></div>
     <button type="button" onclick="closeCumpleNotificationCenter()" aria-label="Cerrar notificaciones">×</button>
   </div>
-  <p>Recibe los avisos mientras usas CumpleApp y cuando cierres su ventana.</p>
+  <p>Recibe los avisos mientras usas CumpleApp ISSS HMQ y cuando cierres su ventana.</p>
   <div class="cumple-notice-status"><span id="cumpleCenterRegistration" role="status"></span><small id="cumpleCenterReceipt">Aún no hay un aviso recibido confirmado en esta versión.</small></div>
   <button type="button" id="cumpleCenterEnable" class="cumple-notice-primary" onclick="activateCumpleNotificationsFromCenter()">Activar avisos en este dispositivo</button>
   <div class="cumple-notice-actions">
@@ -5804,8 +5822,8 @@ document.addEventListener('error', function (e) {
     <h3>Para recibir avisos con la ventana cerrada</h3>
     <ol>
       <li>En Chrome o Edge, abre la dirección correspondiente y activa la opción para seguir ejecutando aplicaciones en segundo plano al cerrar el navegador.</li>
-      <li>En Windows: <strong>Configuración → Sistema → Notificaciones</strong>. Permite los avisos y banners de CumpleApp o del navegador. Revisa también <strong>No molestar</strong>.</li>
-      <li>Deja la PC encendida y con Internet. Cierra la ventana de CumpleApp, sin finalizar el navegador desde la bandeja ni el Administrador de tareas.</li>
+      <li>En Windows: <strong>Configuración → Sistema → Notificaciones</strong>. Permite los avisos y banners de CumpleApp ISSS HMQ o del navegador. Revisa también <strong>No molestar</strong>.</li>
+      <li>Deja la PC encendida y con Internet. Cierra la ventana de CumpleApp ISSS HMQ, sin finalizar el navegador desde la bandeja ni el Administrador de tareas.</li>
     </ol>
     <div class="cumple-settings-address"><input id="cumpleChromeBackgroundAddress" readonly value="chrome://settings/system" aria-label="Dirección de ajustes de Chrome"><button type="button" onclick="copyCumpleBackgroundAddress('cumpleChromeBackgroundAddress')">Copiar</button></div>
     <div class="cumple-settings-address"><input id="cumpleEdgeBackgroundAddress" readonly value="edge://settings/system" aria-label="Dirección de ajustes de Edge"><button type="button" onclick="copyCumpleBackgroundAddress('cumpleEdgeBackgroundAddress')">Copiar</button></div>
@@ -5907,7 +5925,7 @@ document.addEventListener('error', function (e) {
       tag, renotify:true, requireInteraction:!info.isIOS && !info.isAndroid,
       data:{url:data.link || location.href,cumpleapp:true},icon:photo || icon};
     if (photo) options.image = photo;
-    const title = data.title || notification.title || '🎂 CumpleApp';
+    const title = data.title || notification.title || '🎂 CumpleApp ISSS HMQ';
     try { await registration.showNotification(title, options); }
     catch (_) { delete options.image; delete options.requireInteraction; options.icon = icon; await registration.showNotification(title, options); }
     showReceipt({at:Date.now()});
@@ -6069,13 +6087,13 @@ document.addEventListener('error', function (e) {
                 const problem = configProblem();
                 if (problem) { updateState('config', problem); return Promise.resolve(false); }
                 if (!window.isSecureContext || !('serviceWorker' in navigator) || !('Notification' in window)) {
-                    updateState('unsupported', 'Abre CumpleApp por HTTPS en un navegador que admita notificaciones.');
+                    updateState('unsupported', 'Abre CumpleApp ISSS HMQ por HTTPS en un navegador que admita notificaciones.');
                     return Promise.resolve(false);
                 }
                 if (typeof getCumpleBrowserInfo === 'function') {
                     const info = getCumpleBrowserInfo();
                     if (info.isIOS && !info.isStandalone) {
-                        updateState('install', 'En iPhone/iPad, agrega CumpleApp a la pantalla de inicio y ábrela desde ese icono.');
+                        updateState('install', 'En iPhone/iPad, agrega CumpleApp ISSS HMQ a la pantalla de inicio y ábrela desde ese icono.');
                         return Promise.resolve(false);
                     }
                 }
@@ -6141,10 +6159,10 @@ document.addEventListener('error', function (e) {
                         : await postPush('testPushDevice', {installationId:id});
                     if (closed) {
                         if (!result.scheduled) throw new Error(result.message || 'El servidor no confirmó la programación.');
-                        message = 'Prueba programada. Ahora cierra CumpleApp o esta pestaña. El servidor enviará el aviso aproximadamente en 1 minuto. En PC, permite que el navegador siga en segundo plano y mantén el equipo encendido con Internet.';
+                        message = 'Prueba programada. Ahora cierra CumpleApp ISSS HMQ o esta pestaña. El servidor enviará el aviso aproximadamente en 1 minuto. En PC, permite que el navegador siga en segundo plano y mantén el equipo encendido con Internet.';
                     } else {
                         if (!result.sent) throw new Error(result.message || 'Firebase no aceptó la prueba.');
-                        message = 'El servidor aceptó el envío. Mantén CumpleApp abierta y comprueba el aviso del sistema. Si no ves el banner, revisa el centro de notificaciones y No molestar.';
+                        message = 'El servidor aceptó el envío. Mantén CumpleApp ISSS HMQ abierta y comprueba el aviso del sistema. Si no ves el banner, revisa el centro de notificaciones y No molestar.';
                     }
                 } catch (error) { message = error && error.message || 'No se pudo realizar la prueba. Revisa la conexión.'; }
                 finally { pushTestBusy = false; setCumpleNotificationTestStatus(message, false); }
@@ -6206,7 +6224,7 @@ document.addEventListener('error', function (e) {
                     color:white;font-size:22px;
                  ">🎂</div>
                 <div>
-                    <div style="font-weight:900;font-size:19px;color:#0f172a;">Prepara CumpleApp</div>
+                    <div style="font-weight:900;font-size:19px;color:#0f172a;">Prepara CumpleApp ISSS HMQ</div>
                     <div style="font-size:12px;color:#94a3b8;margin-top:2px;">
                         Para recibir los avisos aunque cierres la página.
                     </div>
@@ -6257,7 +6275,7 @@ document.addEventListener('error', function (e) {
 
             <div id="mobileSetupReady"
                  style="display:none;padding:13px;border-radius:16px;background:#ecfdf5;color:#047857;font-weight:800;font-size:13px;text-align:center;margin-bottom:10px;">
-                ✅ Todo listo. CumpleApp puede avisarte en segundo plano.
+                ✅ Todo listo. CumpleApp ISSS HMQ puede avisarte en segundo plano.
             </div>
 
             <button id="mobileSetupLaterBtn" type="button"
@@ -6283,7 +6301,7 @@ document.addEventListener('error', function (e) {
             }
 
             function getInstallInstructionText(info) {
-                if (info.isStandalone) return '✅ CumpleApp ya está instalada.';
+                if (info.isStandalone) return '✅ CumpleApp ISSS HMQ ya está instalada.';
 
                 if (info.isIOS) {
                     return '🍎 iPhone/iPad: toca Compartir → Agregar a pantalla de inicio.';
@@ -6352,8 +6370,8 @@ document.addEventListener('error', function (e) {
 
                 if (notifText) {
                     notifText.textContent = iosNeedsInstallFirst
-                        ? 'En iPhone/iPad instala CumpleApp primero; luego abre el icono y activa las notificaciones.'
-                        : (window.cumplePushState && window.cumplePushState.message || 'Recibe avisos de cumpleaños aunque cierres CumpleApp.');
+                        ? 'En iPhone/iPad instala CumpleApp ISSS HMQ primero; luego abre el icono y activa las notificaciones.'
+                        : (window.cumplePushState && window.cumplePushState.message || 'Recibe avisos de cumpleaños aunque cierres CumpleApp ISSS HMQ.');
                 }
 
                 if (installed && notificationsActive) {
@@ -6556,6 +6574,32 @@ document.addEventListener('error', function (e) {
     if(typeof updateSoundUI==='function')updateSoundUI();
 })();
 
+</script>
+<script>
+(function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    ['#e0247a', '#ffc94d', '#00a3e0', '#7c3aed', '#22c55e', '#ff6b6b'].forEach(function (color, i) {
+        var g = document.createElement('i');
+        g.className = 'hmq-globo';
+        g.setAttribute('aria-hidden', 'true');
+        g.style.cssText = 'left:' + (4 + i * 17) + '%;background:' + color + ';animation-duration:' + (14 + i * 3 % 9) + 's;animation-delay:' + (i * 2.3) + 's';
+        document.body.appendChild(g);
+    });
+    // Cada tarjeta entra una sola vez al aparecer en pantalla.
+    var vistas = new Set();
+    var ver = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var clave = e.target.textContent.slice(0, 60);
+            if (!vistas.has(clave)) { vistas.add(clave); e.target.classList.add('hmq-entra'); }
+            ver.unobserve(e.target);
+        });
+    });
+    function buscar() { document.querySelectorAll('.cumple-card-top').forEach(function (c) { ver.observe(c.parentElement); }); }
+    new MutationObserver(buscar).observe(document.body, { childList: true, subtree: true });
+    buscar();
+    setTimeout(function () { if (window.confetti) confetti({ particleCount: 110, spread: 90, origin: { y: .25 } }); }, 900);
+})();
 </script>
 </body>
 </html>

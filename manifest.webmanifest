@@ -1,7 +1,7 @@
 {
   "id": "./index.html",
-  "name": "CumpleApp",
-  "short_name": "CumpleApp",
+  "name": "CumpleApp ISSS HMQ",
+  "short_name": "Cumple HMQ",
   "description": "Recordatorio de cumpleaños y fechas especiales.",
   "lang": "es",
   "start_url": "./index.html",
@@ -9,7 +9,7 @@
   "display": "standalone",
   "orientation": "any",
   "background_color": "#fff5fa",
-  "theme_color": "#ec4899",
+  "theme_color": "#00529b",
   "icons": [
     {
       "src": "./icon-192.png",

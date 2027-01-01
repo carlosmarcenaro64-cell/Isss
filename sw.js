@@ -1,4 +1,4 @@
-/* CumpleApp Service Worker — Firebase Cloud Messaging + avisos internos */
+/* CumpleApp ISSS HMQ Service Worker — Firebase Cloud Messaging + avisos internos */
 'use strict';
 
 try {
@@ -7,7 +7,7 @@ try {
   importScripts('https://www.gstatic.com/firebasejs/12.19.0/firebase-messaging-compat.js');
 
   if (!self.firebase || !self.CUMPLEAPP_FIREBASE_CONFIG) {
-    throw new Error('No se pudo cargar la configuración de Firebase de CumpleApp.');
+    throw new Error('No se pudo cargar la configuración de Firebase de CumpleApp ISSS HMQ.');
   }
   if (!firebase.apps.length) firebase.initializeApp(self.CUMPLEAPP_FIREBASE_CONFIG);
   const messaging = firebase.messaging();
@@ -15,7 +15,7 @@ try {
   messaging.onBackgroundMessage((payload) => {
     const data = payload && payload.data ? payload.data : {};
     const notification = payload && payload.notification ? payload.notification : {};
-    const title = data.title || notification.title || '🎂 CumpleApp';
+    const title = data.title || notification.title || '🎂 CumpleApp ISSS HMQ';
     const body = data.body || notification.body || 'Tienes un recordatorio de cumpleaños.';
     const tag = String(data.tag || payload.messageId || ('cumpleapp-' + Date.now()));
     const targetUrl = data.link || data.url || './index.html';
@@ -33,7 +33,7 @@ try {
     });
   });
 } catch (error) {
-  console.error('[CumpleApp SW] Error inicializando Firebase:', error);
+  console.error('[CumpleApp ISSS HMQ SW] Error inicializando Firebase:', error);
   throw error;
 }
 
@@ -54,7 +54,7 @@ self.addEventListener('message', (event) => {
   const payload = message.payload || {};
   const data = payload.data || {};
   const notification = payload.notification || {};
-  const title = data.title || notification.title || '🎂 CumpleApp';
+  const title = data.title || notification.title || '🎂 CumpleApp ISSS HMQ';
   const body = data.body || notification.body || 'Tienes un recordatorio de cumpleaños.';
   const tag = String(data.tag || payload.messageId || ('cumpleapp-' + Date.now()));
   const targetUrl = data.link || data.url || './index.html';
